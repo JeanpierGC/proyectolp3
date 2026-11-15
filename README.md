@@ -60,6 +60,14 @@ docs/                   branding.md, matriz_navegacion.md, bitacora.md, bitacora
 - [Guía de Git y entrega](docs/guia_git.md)
 - Capturas de pantalla: `docs/evidencias/`
 
+## Hito 2: módulo del voluntario con base de datos
+
+El voluntario ya trabaja con datos reales (SQLite): lista y busca convocatorias, ve el detalle, postula, revisa y retira sus postulaciones y guarda su perfil. Los datos de prueba se cargan con `php artisan migrate --seed` (usuario `voluntario@voluntared.test`, clave `password`). Las otras secciones (organización, coordinador y administrador) siguen con datos de ejemplo hasta el siguiente hito.
+
+- Modelos: `Convocatoria`, `Postulacion`, `User` (perfil). Controladores en `app/Http/Controllers/Voluntario/`.
+- Evidencias: `docs/hito2/` (informe, tabla de avance, casos de prueba, capturas y video).
+- Pruebas: `php artisan test` (17 pruebas).
+
 ## Integrantes
 | Nombre | Usuario de GitHub |
 |---|---|
