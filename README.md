@@ -63,6 +63,4 @@ docs/                   branding.md, matriz_navegacion.md, bitacora.md, bitacora
 ## Integrantes
 | Nombre | Usuario de GitHub |
 |---|---|
-|  |  |
-|  |  |
-|  |  |
+| Jeanpier (código 2021210327) | JeanpierGC |
