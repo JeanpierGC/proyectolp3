@@ -27,6 +27,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
+// ---------- Organización ----------
+Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('organizacion.')->group(function () {
+    Route::get('/', [Organizacion\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/convocatorias', [Organizacion\PanelController::class, 'convocatorias'])->name('convocatorias');
+    Route::get('/convocatorias/nueva', [Organizacion\PanelController::class, 'crear'])->name('convocatorias.crear');
+    Route::post('/convocatorias/nueva', [Organizacion\PanelController::class, 'guardar'])->name('convocatorias.guardar');
+});
+
 // ---------- Voluntario ----------
 Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('voluntario.')->group(function () {
     Route::get('/', [Voluntario\PanelController::class, 'dashboard'])->name('dashboard');
