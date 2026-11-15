@@ -27,6 +27,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
+// ---------- Administrador ----------
+Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [Admin\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/organizaciones', [Admin\PanelController::class, 'organizaciones'])->name('organizaciones');
+    Route::get('/habilidades', [Admin\PanelController::class, 'habilidades'])->name('habilidades');
+    Route::post('/habilidades', [Admin\PanelController::class, 'guardarHabilidad'])->name('habilidades.guardar');
+});
+
 // ---------- Organización ----------
 Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('organizacion.')->group(function () {
     Route::get('/', [Organizacion\PanelController::class, 'dashboard'])->name('dashboard');
