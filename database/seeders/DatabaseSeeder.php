@@ -3,23 +3,28 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Usuarios de prueba: uno por cada tipo de usuario.
+     * Contraseña de todos: password (solo para pruebas).
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $usuarios = [
+            ['name' => 'Admin VoluntaRed',   'email' => 'admin@voluntared.test',        'rol' => 'admin'],
+            ['name' => 'ONG Huallaga Limpio', 'email' => 'organizacion@voluntared.test', 'rol' => 'organizacion'],
+            ['name' => 'Carlos Coordinador', 'email' => 'coordinador@voluntared.test',  'rol' => 'coordinador'],
+            ['name' => 'Lucia Voluntaria',   'email' => 'voluntario@voluntared.test',   'rol' => 'voluntario'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($usuarios as $datos) {
+            User::updateOrCreate(
+                ['email' => $datos['email']],
+                $datos + ['password' => 'password'] // el modelo la encripta (cast hashed)
+            );
+        }
     }
 }

@@ -1,7 +1,60 @@
 <?php
 
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegistroController;
+use App\Http\Controllers\Coordinador;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\Organizacion;
+use App\Http\Controllers\Voluntario;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// ---------- Públicas ----------
+Route::get('/', [InicioController::class, 'index'])->name('inicio');
+
+// ---------- Solo invitados (si ya inició sesión, lo redirige) ----------
+Route::middleware('guest')->group(function () {
+    Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
+    Route::post('/registro', [RegistroController::class, 'store']);
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
+});
+
+// ---------- Solo usuarios autenticados ----------
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
+
+// ---------- Administrador ----------
+Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [Admin\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/organizaciones', [Admin\PanelController::class, 'organizaciones'])->name('organizaciones');
+    Route::get('/habilidades', [Admin\PanelController::class, 'habilidades'])->name('habilidades');
+    Route::post('/habilidades', [Admin\PanelController::class, 'guardarHabilidad'])->name('habilidades.guardar');
+});
+
+// ---------- Organización ----------
+Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('organizacion.')->group(function () {
+    Route::get('/', [Organizacion\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/convocatorias', [Organizacion\PanelController::class, 'convocatorias'])->name('convocatorias');
+    Route::get('/convocatorias/nueva', [Organizacion\PanelController::class, 'crear'])->name('convocatorias.crear');
+    Route::post('/convocatorias/nueva', [Organizacion\PanelController::class, 'guardar'])->name('convocatorias.guardar');
+});
+
+// ---------- Coordinador ----------
+Route::middleware(['auth', 'rol:coordinador'])->prefix('coordinador')->name('coordinador.')->group(function () {
+    Route::get('/', [Coordinador\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/postulaciones', [Coordinador\PanelController::class, 'postulaciones'])->name('postulaciones');
+    Route::get('/asistencia', [Coordinador\PanelController::class, 'asistencia'])->name('asistencia');
+    Route::post('/asistencia', [Coordinador\PanelController::class, 'guardarAsistencia'])->name('asistencia.guardar');
+});
+
+// ---------- Voluntario ----------
+Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('voluntario.')->group(function () {
+    Route::get('/', [Voluntario\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/convocatorias', [Voluntario\PanelController::class, 'convocatorias'])->name('convocatorias');
+    Route::get('/perfil', [Voluntario\PanelController::class, 'perfil'])->name('perfil');
+    Route::post('/perfil', [Voluntario\PanelController::class, 'guardarPerfil'])->name('perfil.guardar');
 });
