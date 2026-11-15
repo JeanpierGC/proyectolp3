@@ -59,6 +59,6 @@ Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('volun
     Route::get('/postulaciones', [Voluntario\PostulacionController::class, 'index'])->name('postulaciones');
     Route::post('/convocatorias/{convocatoria}/postular', [Voluntario\PostulacionController::class, 'store'])->name('postulaciones.guardar');
     Route::delete('/postulaciones/{postulacion}', [Voluntario\PostulacionController::class, 'destroy'])->name('postulaciones.retirar');
-    Route::get('/perfil', [Voluntario\PanelController::class, 'perfil'])->name('perfil');
-    Route::post('/perfil', [Voluntario\PanelController::class, 'guardarPerfil'])->name('perfil.guardar');
+    Route::get('/perfil', [Voluntario\PerfilController::class, 'edit'])->name('perfil');
+    Route::post('/perfil', [Voluntario\PerfilController::class, 'update'])->name('perfil.guardar');
 });
