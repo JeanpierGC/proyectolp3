@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
                 $datos + ['password' => 'password'] // el modelo la encripta (cast hashed)
             );
         }
+
+        $this->call(ConvocatoriaSeeder::class);
     }
 }
