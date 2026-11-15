@@ -19,18 +19,6 @@ class PanelController extends Controller
         return view('voluntario.dashboard', compact('resumen'));
     }
 
-    // TABLA: convocatorias disponibles
-    public function convocatorias()
-    {
-        $convocatorias = [
-            ['titulo' => 'Limpieza del río Huallaga', 'organizacion' => 'ONG Huallaga Limpio', 'fecha' => '2026-11-21', 'lugar' => 'Ribera del río Huallaga', 'cupos' => 30],
-            ['titulo' => 'Reforestación en Amarilis', 'organizacion' => 'Asociación Amarilis Verde', 'fecha' => '2026-11-28', 'lugar' => 'Cerro de Amarilis', 'cupos' => 32],
-            ['titulo' => 'Apoyo en olla común', 'organizacion' => 'Olla Común Esperanza', 'fecha' => '2026-12-05', 'lugar' => 'Pillco Marca', 'cupos' => 10],
-        ];
-
-        return view('voluntario.convocatorias', compact('convocatorias'));
-    }
-
     // FORMULARIO: perfil del voluntario
     public function perfil()
     {
