@@ -15,6 +15,8 @@ Route::get('/', [InicioController::class, 'index'])->name('inicio');
 
 // ---------- Solo invitados (si ya inició sesión, lo redirige) ----------
 Route::middleware('guest')->group(function () {
+    Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
+    Route::post('/registro', [RegistroController::class, 'store']);
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
 });
