@@ -27,3 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
+// ---------- Voluntario ----------
+Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('voluntario.')->group(function () {
+    Route::get('/', [Voluntario\PanelController::class, 'dashboard'])->name('dashboard');
+    Route::get('/convocatorias', [Voluntario\PanelController::class, 'convocatorias'])->name('convocatorias');
+    Route::get('/perfil', [Voluntario\PanelController::class, 'perfil'])->name('perfil');
+    Route::post('/perfil', [Voluntario\PanelController::class, 'guardarPerfil'])->name('perfil.guardar');
+});
