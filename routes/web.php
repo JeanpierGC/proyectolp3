@@ -1,7 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegistroController;
+use App\Http\Controllers\Coordinador;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\Organizacion;
+use App\Http\Controllers\Voluntario;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// ---------- Públicas ----------
+Route::get('/', [InicioController::class, 'index'])->name('inicio');
+
