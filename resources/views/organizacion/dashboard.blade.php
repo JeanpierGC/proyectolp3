@@ -3,7 +3,12 @@
 
 @section('contenido')
     <h1>Panel de la organización</h1>
-    <p>Publica convocatorias y revisa cómo van tus actividades.</p>
+    @include('partials.alertas')
+
+    @if(! $validada)
+        <p class="alerta alerta-error">Tu organización está en estado <strong>{{ $estado }}</strong>. Cuando el administrador la valide podrás publicar convocatorias.</p>
+    @endif
+
     @include('partials.resumen')
-    <p class="nota">Los números son datos de ejemplo para este hito.</p>
+    <a href="{{ route('organizacion.convocatorias.crear') }}" class="boton">Publicar convocatoria</a>
 @endsection

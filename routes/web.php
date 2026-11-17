@@ -38,9 +38,12 @@ Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group
 // ---------- Organización ----------
 Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('organizacion.')->group(function () {
     Route::get('/', [Organizacion\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/convocatorias', [Organizacion\PanelController::class, 'convocatorias'])->name('convocatorias');
-    Route::get('/convocatorias/nueva', [Organizacion\PanelController::class, 'crear'])->name('convocatorias.crear');
-    Route::post('/convocatorias/nueva', [Organizacion\PanelController::class, 'guardar'])->name('convocatorias.guardar');
+    Route::get('/convocatorias', [Organizacion\ConvocatoriaController::class, 'index'])->name('convocatorias');
+    Route::get('/convocatorias/nueva', [Organizacion\ConvocatoriaController::class, 'create'])->name('convocatorias.crear');
+    Route::post('/convocatorias/nueva', [Organizacion\ConvocatoriaController::class, 'store'])->name('convocatorias.guardar');
+    Route::get('/convocatorias/{convocatoria}/editar', [Organizacion\ConvocatoriaController::class, 'edit'])->name('convocatorias.editar');
+    Route::put('/convocatorias/{convocatoria}', [Organizacion\ConvocatoriaController::class, 'update'])->name('convocatorias.actualizar');
+    Route::patch('/convocatorias/{convocatoria}/cerrar', [Organizacion\ConvocatoriaController::class, 'cerrar'])->name('convocatorias.cerrar');
 });
 
 // ---------- Coordinador ----------
