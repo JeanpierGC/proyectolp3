@@ -24,6 +24,7 @@
         @else
             <a href="{{ route('voluntario.dashboard') }}" class="{{ request()->routeIs('voluntario.dashboard') ? 'activo' : '' }}">Panel</a>
             <a href="{{ route('voluntario.convocatorias') }}" class="{{ request()->routeIs('voluntario.convocatorias') ? 'activo' : '' }}">Convocatorias</a>
+            <a href="{{ route('voluntario.postulaciones') }}" class="{{ request()->routeIs('voluntario.postulaciones') ? 'activo' : '' }}">Mis postulaciones</a>
             <a href="{{ route('voluntario.perfil') }}" class="{{ request()->routeIs('voluntario.perfil') ? 'activo' : '' }}">Mi perfil</a>
         @endif
 

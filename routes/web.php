@@ -54,7 +54,11 @@ Route::middleware(['auth', 'rol:coordinador'])->prefix('coordinador')->name('coo
 // ---------- Voluntario ----------
 Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('voluntario.')->group(function () {
     Route::get('/', [Voluntario\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/convocatorias', [Voluntario\PanelController::class, 'convocatorias'])->name('convocatorias');
-    Route::get('/perfil', [Voluntario\PanelController::class, 'perfil'])->name('perfil');
-    Route::post('/perfil', [Voluntario\PanelController::class, 'guardarPerfil'])->name('perfil.guardar');
+    Route::get('/convocatorias', [Voluntario\ConvocatoriaController::class, 'index'])->name('convocatorias');
+    Route::get('/convocatorias/{convocatoria}', [Voluntario\ConvocatoriaController::class, 'show'])->name('convocatorias.show');
+    Route::get('/postulaciones', [Voluntario\PostulacionController::class, 'index'])->name('postulaciones');
+    Route::post('/convocatorias/{convocatoria}/postular', [Voluntario\PostulacionController::class, 'store'])->name('postulaciones.guardar');
+    Route::delete('/postulaciones/{postulacion}', [Voluntario\PostulacionController::class, 'destroy'])->name('postulaciones.retirar');
+    Route::get('/perfil', [Voluntario\PerfilController::class, 'edit'])->name('perfil');
+    Route::post('/perfil', [Voluntario\PerfilController::class, 'update'])->name('perfil.guardar');
 });
