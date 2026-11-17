@@ -3,6 +3,7 @@
 // Mensajes de validación en español
 return [
     'required' => 'El campo :attribute es obligatorio.',
+    'required_if' => 'El campo :attribute es obligatorio cuando te registras como :value.',
     'email' => 'El campo :attribute debe ser un correo electrónico válido.',
     'unique' => 'Ese :attribute ya está registrado.',
     'confirmed' => 'La confirmación de :attribute no coincide.',

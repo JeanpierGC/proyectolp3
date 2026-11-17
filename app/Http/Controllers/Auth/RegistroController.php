@@ -26,7 +26,7 @@ class RegistroController extends Controller
             'rol' => ['required', 'in:voluntario,organizacion'],
             // Las organizaciones deben indicar su RUC y quedan pendientes hasta que el administrador las valide
             'ruc' => ['required_if:rol,organizacion', 'nullable', 'digits:11'],
-        ], [], ['ruc' => 'RUC']);
+        ], ['ruc.required_if' => 'El RUC es obligatorio para las organizaciones.'], ['ruc' => 'RUC']);
 
         $datos['estado_validacion'] = $datos['rol'] === 'organizacion' ? 'pendiente' : 'validada';
         if ($datos['rol'] !== 'organizacion') {
