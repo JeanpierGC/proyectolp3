@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Primario | Verde esperanza | `#1B6B5A` | Encabezado y menú, botones, encabezados de tablas, enlaces |
 | Secundario | Azul petróleo | `#264653` | Títulos, botón al pasar el mouse |
-| Acento | Naranja cálido | `#E9A23B` | Opción activa del menú |
+| Acento | Naranja cálido | `#E9A23B` | Línea decorativa de las cajas del panel y de la portada |
 | Fondo | Blanco | `#FFFFFF` | Fondo de todas las páginas |
 | Texto | Gris oscuro | `#1F2933` | Texto principal |
 
@@ -27,7 +27,6 @@ Se calculó la relación de contraste según WCAG 2.1. El mínimo recomendado pa
 | Uso | Colores (texto sobre fondo) | Contraste | Resultado |
 |---|---|---|---|
 | Texto blanco sobre primario (menú, botones, tablas) | `#FFFFFF` sobre `#1B6B5A` | 6.37:1 | Cumple (mínimo 4.5:1) |
-| Texto oscuro sobre acento (enlace activo, botón destacado) | `#1F2933` sobre `#E9A23B` | 6.81:1 | Cumple (mínimo 4.5:1) |
 | Texto principal sobre fondo | `#1F2933` sobre `#FFFFFF` | 14.7:1 | Cumple (mínimo 4.5:1) |
 | Enlaces (primario) sobre fondo | `#1B6B5A` sobre `#FFFFFF` | 6.37:1 | Cumple (mínimo 4.5:1) |
 | Títulos (secundario) sobre blanco | `#264653` sobre `#FFFFFF` | 10.08:1 | Cumple (mínimo 4.5:1) |
