@@ -10,7 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'rol', 'dni', 'telefono', 'distrito', 'habilidades', 'disponibilidad'])]
+#[Fillable(['name', 'email', 'password', 'rol', 'dni', 'telefono', 'distrito', 'habilidades', 'disponibilidad', 'ruc', 'estado_validacion'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -50,5 +50,60 @@ class User extends Authenticatable
             ['titulo' => 'Aprobadas', 'valor' => (clone $mias)->where('estado', 'aprobada')->count()],
             ['titulo' => 'Convocatorias abiertas', 'valor' => Convocatoria::abiertas()->count()],
         ];
+    }
+
+    // ---------- Organización ----------
+
+    public function convocatorias(): HasMany
+    {
+        return $this->hasMany(Convocatoria::class, 'organizacion_id');
+    }
+
+    /** Solo las organizaciones validadas por el administrador pueden publicar. */
+    public function estaValidada(): bool
+    {
+        return $this->estado_validacion === 'validada';
+    }
+
+    public function resumenOrganizacion(): array
+    {
+        $ids = $this->convocatorias()->pluck('id');
+
+        return [
+            ['titulo' => 'Convocatorias abiertas', 'valor' => $this->convocatorias()->where('estado', 'abierta')->count()],
+            ['titulo' => 'Postulaciones recibidas', 'valor' => Postulacion::whereIn('convocatoria_id', $ids)->count()],
+            ['titulo' => 'Voluntarios aprobados', 'valor' => Postulacion::whereIn('convocatoria_id', $ids)->where('estado', 'aprobada')->count()],
+            ['titulo' => 'Actividades finalizadas', 'valor' => $this->convocatorias()->where('estado', 'finalizada')->count()],
+        ];
+    }
+
+    // ---------- Coordinador y administrador ----------
+
+    public static function resumenCoordinador(): array
+    {
+        return [
+            ['titulo' => 'Postulaciones pendientes', 'valor' => Postulacion::where('estado', 'pendiente')->count()],
+            ['titulo' => 'Voluntarios aprobados', 'valor' => Postulacion::where('estado', 'aprobada')->count()],
+            ['titulo' => 'Actividades por finalizar', 'valor' => Convocatoria::where('estado', '!=', 'finalizada')->whereHas('postulaciones', fn ($q) => $q->where('estado', 'aprobada'))->count()],
+            ['titulo' => 'Horas registradas', 'valor' => (int) Postulacion::sum('horas')],
+        ];
+    }
+
+    public static function resumenAdmin(): array
+    {
+        return [
+            ['titulo' => 'Organizaciones por validar', 'valor' => self::where('rol', 'organizacion')->where('estado_validacion', 'pendiente')->count()],
+            ['titulo' => 'Organizaciones validadas', 'valor' => self::where('rol', 'organizacion')->where('estado_validacion', 'validada')->count()],
+            ['titulo' => 'Voluntarios registrados', 'valor' => self::where('rol', 'voluntario')->count()],
+            ['titulo' => 'Convocatorias publicadas', 'valor' => Convocatoria::count()],
+        ];
+    }
+
+    // ---------- Voluntario ----------
+
+    /** Postulaciones con asistencia confirmada: dan derecho a constancia. */
+    public function constancias()
+    {
+        return $this->postulaciones()->where('asistio', true)->with('convocatoria.organizacion');
     }
 }

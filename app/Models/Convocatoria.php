@@ -62,6 +62,12 @@ class Convocatoria extends Model
         return max(0, $this->cupos - $ocupados);
     }
 
+    /** Voluntarios aprobados que deben asistir a la actividad. */
+    public function aprobados()
+    {
+        return $this->postulaciones()->where('estado', 'aprobada')->with('voluntario');
+    }
+
     public function estaAbierta(): bool
     {
         return $this->estado === 'abierta' && $this->fecha->gte(now()->startOfDay());
