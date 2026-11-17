@@ -3,7 +3,8 @@
 
 @section('contenido')
     <h1>Panel del administrador</h1>
-    <p>Valida organizaciones y administra los catálogos del sistema.</p>
+    <p>Valida organizaciones y administra el catálogo de habilidades.</p>
+    @include('partials.alertas')
     @include('partials.resumen')
-    <p class="nota">Los números son datos de ejemplo para este hito.</p>
+    <a href="{{ route('admin.organizaciones') }}" class="boton">Ver organizaciones</a>
 @endsection

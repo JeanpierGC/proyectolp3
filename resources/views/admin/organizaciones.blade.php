@@ -3,18 +3,35 @@
 
 @section('contenido')
     <h1>Organizaciones registradas</h1>
-    <p>Revisa los datos de cada organización antes de aprobarla.</p>
+    @include('partials.alertas')
+
     <div class="tabla-responsive">
         <table>
-            <thead><tr><th>N.°</th><th>Razón social</th><th>RUC</th><th>Fecha de registro</th><th>Estado</th></tr></thead>
+            <thead><tr><th>Razón social</th><th>Correo</th><th>RUC</th><th>Registro</th><th>Estado</th><th></th></tr></thead>
             <tbody>
-                @foreach($organizaciones as $org)
+                @foreach($organizaciones as $o)
                     <tr>
-                        <td>{{ $org['id'] }}</td>
-                        <td>{{ $org['razon_social'] }}</td>
-                        <td>{{ $org['ruc'] }}</td>
-                        <td>{{ $org['fecha'] }}</td>
-                        <td><span class="estado estado-{{ strtolower($org['estado']) }}">{{ $org['estado'] }}</span></td>
+                        <td>{{ $o->name }}</td>
+                        <td>{{ $o->email }}</td>
+                        <td>{{ $o->ruc ?? '—' }}</td>
+                        <td>{{ $o->created_at->format('d/m/Y') }}</td>
+                        <td><span class="estado estado-{{ $o->estado_validacion === 'validada' ? 'aprobada' : $o->estado_validacion }}">{{ ucfirst($o->estado_validacion) }}</span></td>
+                        <td>
+                            @if($o->estado_validacion !== 'validada')
+                                <form method="POST" action="{{ route('admin.organizaciones.validar', $o) }}" style="display:inline" novalidate>
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="decision" value="validada">
+                                    <button type="submit" class="boton boton-chico">Validar</button>
+                                </form>
+                            @endif
+                            @if($o->estado_validacion === 'pendiente')
+                                <form method="POST" action="{{ route('admin.organizaciones.validar', $o) }}" style="display:inline" novalidate>
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="decision" value="rechazada">
+                                    <button type="submit" class="boton boton-chico boton-acento">Rechazar</button>
+                                </form>
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

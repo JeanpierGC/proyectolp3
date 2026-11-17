@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Convocatoria;
+use App\Models\Habilidad;
 use App\Models\Postulacion;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -120,6 +121,8 @@ class ModuloVoluntarioTest extends TestCase
     public function test_el_perfil_se_guarda_y_se_vuelve_a_mostrar(): void
     {
         $usuario = $this->voluntario();
+        Habilidad::create(['nombre' => 'Enseñanza', 'categoria' => 'Educación']);
+        Habilidad::create(['nombre' => 'Fotografía', 'categoria' => 'Comunicación']);
 
         $this->actingAs($usuario)->post('/voluntario/perfil', [
             'dni' => '71234567', 'telefono' => '987654321', 'distrito' => 'Amarilis',

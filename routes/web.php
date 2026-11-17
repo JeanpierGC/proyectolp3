@@ -30,9 +30,11 @@ Route::middleware('auth')->group(function () {
 // ---------- Administrador ----------
 Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/organizaciones', [Admin\PanelController::class, 'organizaciones'])->name('organizaciones');
-    Route::get('/habilidades', [Admin\PanelController::class, 'habilidades'])->name('habilidades');
-    Route::post('/habilidades', [Admin\PanelController::class, 'guardarHabilidad'])->name('habilidades.guardar');
+    Route::get('/organizaciones', [Admin\OrganizacionController::class, 'index'])->name('organizaciones');
+    Route::patch('/organizaciones/{organizacion}', [Admin\OrganizacionController::class, 'validar'])->name('organizaciones.validar');
+    Route::get('/habilidades', [Admin\HabilidadController::class, 'index'])->name('habilidades');
+    Route::post('/habilidades', [Admin\HabilidadController::class, 'store'])->name('habilidades.guardar');
+    Route::delete('/habilidades/{habilidad}', [Admin\HabilidadController::class, 'destroy'])->name('habilidades.eliminar');
 });
 
 // ---------- Organización ----------

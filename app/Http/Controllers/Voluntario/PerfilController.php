@@ -3,20 +3,19 @@
 namespace App\Http\Controllers\Voluntario;
 
 use App\Http\Controllers\Controller;
+use App\Models\Habilidad;
 use App\Models\Postulacion;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class PerfilController extends Controller
 {
-    public const HABILIDADES = ['Primeros auxilios', 'Enseñanza', 'Reforestación', 'Fotografía'];
-
     // FORMULARIO: muestra los datos guardados del voluntario
     public function edit(Request $request)
     {
         return view('voluntario.perfil', [
             'usuario' => $request->user(),
-            'habilidades' => self::HABILIDADES,
+            'habilidades' => Habilidad::orderBy('nombre')->pluck('nombre'),
             'disponibilidades' => Postulacion::DISPONIBILIDADES,
         ]);
     }
@@ -31,7 +30,7 @@ class PerfilController extends Controller
             'telefono' => ['required', 'digits:9'],
             'distrito' => ['required', 'string', 'max:60'],
             'habilidades' => ['required', 'array', 'min:1'],
-            'habilidades.*' => [Rule::in(self::HABILIDADES)],
+            'habilidades.*' => [Rule::in(Habilidad::pluck('nombre')->all())],
             'disponibilidad' => ['required', Rule::in(Postulacion::DISPONIBILIDADES)],
         ], [], ['dni' => 'DNI', 'telefono' => 'teléfono', 'distrito' => 'distrito', 'habilidades' => 'habilidades', 'disponibilidad' => 'disponibilidad']);
 
