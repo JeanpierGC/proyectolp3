@@ -20,7 +20,7 @@
                     @foreach($aprobados as $p)
                         <tr>
                             <td>{{ $p->voluntario->name }}</td>
-                            <td>{{ $p->voluntario->dni ?? '—' }}</td>
+                            <td>{{ $p->voluntario->dni ?? 'Sin dato' }}</td>
                             <td><input type="checkbox" name="asistio[{{ $p->id }}]" value="1" @checked(old("asistio.{$p->id}"))></td>
                             <td style="width:110px">
                                 <input type="number" name="horas[{{ $p->id }}]" value="{{ old("horas.{$p->id}") }}" class="{{ $errors->has("horas.{$p->id}") ? 'con-error' : '' }}">

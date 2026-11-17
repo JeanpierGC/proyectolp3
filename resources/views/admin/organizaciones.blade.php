@@ -13,7 +13,7 @@
                     <tr>
                         <td>{{ $o->name }}</td>
                         <td>{{ $o->email }}</td>
-                        <td>{{ $o->ruc ?? '—' }}</td>
+                        <td>{{ $o->ruc ?? 'Sin dato' }}</td>
                         <td>{{ $o->created_at->format('d/m/Y') }}</td>
                         <td><span class="estado estado-{{ $o->estado_validacion === 'validada' ? 'aprobada' : $o->estado_validacion }}">{{ ucfirst($o->estado_validacion) }}</span></td>
                         <td>

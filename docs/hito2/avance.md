@@ -12,5 +12,5 @@ Proyecto individual. Estado al 15/11/2026.
 | Panel del voluntario con cifras reales | Completada | d9e48a2 | Los números salen de consultas en el modelo |
 | Perfil del voluntario guardado en la BD | Completada | 605659a | Valida DNI de 8 dígitos y teléfono de 9; DNI único |
 | Pruebas automáticas del módulo | Completada | 40d37e4 | 10 pruebas nuevas, 17 en total, todas aprobadas |
-| Módulos de organización, coordinador y administrador con datos reales | Pendiente | — | Se hará en el siguiente hito; por ahora siguen con datos de ejemplo |
-| Constancias y registro de asistencia | Pendiente | — | No forma parte de este hito |
+| Módulos de organización, coordinador y administrador con datos reales | Pendiente | Ninguno | Se hará en el siguiente hito; por ahora siguen con datos de ejemplo |
+| Constancias y registro de asistencia | Pendiente | Ninguno | No forma parte de este hito |

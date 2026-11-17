@@ -1,4 +1,4 @@
-# VoluntaRed — Portal de Gestión de Voluntariado (Hito 1)
+# VoluntaRed: Portal de Gestión de Voluntariado (Hito 1)
 
 Proyecto grupal de **Lenguaje de Programación III** · Universidad de Huánuco.
 

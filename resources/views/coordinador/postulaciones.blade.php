@@ -28,8 +28,8 @@
                     @foreach($postulaciones as $p)
                         <tr>
                             <td>{{ $p->voluntario->name }}</td>
-                            <td>{{ $p->voluntario->dni ?? '—' }}</td>
-                            <td>{{ implode(', ', $p->voluntario->habilidades ?? []) ?: '—' }}</td>
+                            <td>{{ $p->voluntario->dni ?? 'Sin dato' }}</td>
+                            <td>{{ implode(', ', $p->voluntario->habilidades ?? []) ?: 'Sin dato' }}</td>
                             <td>{{ $p->convocatoria->titulo }}</td>
                             <td>{{ $p->disponibilidad }}</td>
                             <td><span class="estado estado-{{ $p->estado }}">{{ ucfirst($p->estado) }}</span></td>
