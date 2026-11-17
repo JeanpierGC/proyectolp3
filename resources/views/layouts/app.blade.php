@@ -19,9 +19,5 @@
         @yield('contenido')
     </main>
 
-    {{-- PIE DE PÁGINA --}}
-    <footer class="pie">
-        VoluntaRed &middot; Portal de Gestión de Voluntariado &middot; Lenguaje de Programación III &middot; Universidad de Huánuco
-    </footer>
 </body>
 </html>

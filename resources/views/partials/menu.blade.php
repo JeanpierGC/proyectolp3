@@ -29,7 +29,7 @@
             <a href="{{ route('voluntario.perfil') }}" class="{{ request()->routeIs('voluntario.perfil') ? 'activo' : '' }}">Mi perfil</a>
         @endif
 
-        <span class="usuario-info">{{ auth()->user()->name }} <span class="insignia">{{ auth()->user()->rol }}</span></span>
+        <span class="usuario-info">{{ auth()->user()->name }} ({{ auth()->user()->rol }})</span>
         <form method="POST" action="{{ route('logout') }}" novalidate style="display:inline">
             @csrf
             <button type="submit">Cerrar sesión</button>
