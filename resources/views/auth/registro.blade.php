@@ -26,6 +26,11 @@
                 </select>
                 @error('rol') <div class="error-campo">{{ $message }}</div> @enderror
             </div>
+            <div class="campo">
+                <label for="ruc">RUC (solo si eres organización)</label>
+                <input type="text" id="ruc" name="ruc" maxlength="11" value="{{ old('ruc') }}" class="{{ $errors->has('ruc') ? 'con-error' : '' }}">
+                @error('ruc') <div class="error-campo">{{ $message }}</div> @enderror
+            </div>
             <div class="dos-columnas">
                 <div class="campo">
                     <label for="password">Contraseña</label>
