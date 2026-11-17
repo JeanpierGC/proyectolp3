@@ -1,89 +1,77 @@
 /* ==========================================================
-   VoluntaRed - Hito 1: paleta de colores (ver docs/branding.md)
-   Todos los colores se definen aquí como variables CSS y las
-   vistas solo usan las variables (no hay colores en las vistas).
+   VoluntaRed - estilos simples (paleta en docs/branding.md)
+   Los colores se definen una sola vez aquí, como variables.
    ========================================================== */
 :root {
     --color-primario:    #1B6B5A;  /* verde: menú, botones, encabezados de tabla */
-    --color-secundario:  #264653;  /* azul oscuro: pie de página, títulos */
-    --color-acento:      #E9A23B;  /* naranja: enlaces activos, detalles */
-    --color-fondo:       #F4F7F6;  /* fondo de la página */
-    --color-texto:       #1F2933;  /* texto principal */
-    --color-blanco:      #FFFFFF;
-    --color-borde:       #D5DEDB;
+    --color-secundario:  #264653;  /* azul oscuro: títulos */
+    --color-acento:      #E9A23B;  /* naranja: línea decorativa de las cajas */
+    --color-fondo:       #FFFFFF;
+    --color-texto:       #1F2933;
+    --color-borde:       #BBBBBB;
     --color-error:       #B3261E;
     --color-exito:       #1E6B3A;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--color-fondo); color: var(--color-texto); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--color-fondo); color: var(--color-texto); line-height: 1.5; }
 a { color: var(--color-primario); }
-h1, h2, h3 { color: var(--color-secundario); margin-top: 0; }
+h1, h2, h3 { color: var(--color-secundario); }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
 
-/* Encabezado y menú */
-.encabezado { background: var(--color-primario); color: var(--color-blanco); }
-.encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
-.marca { color: var(--color-blanco); font-size: 1.4rem; font-weight: bold; text-decoration: none; }
-.menu { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-.menu a, .menu button { color: var(--color-blanco); text-decoration: none; padding: 8px 12px; border-radius: 4px; background: none; border: 0; font-size: 1rem; cursor: pointer; font-family: inherit; }
-.menu a:hover, .menu button:hover { background: var(--color-secundario); }
-.menu a.activo { background: var(--color-acento); color: var(--color-texto); font-weight: bold; }
-.usuario-info { color: var(--color-blanco); font-size: .9rem; padding: 0 8px; }
-.insignia { background: var(--color-acento); color: var(--color-texto); border-radius: 10px; padding: 1px 8px; font-size: .8rem; font-weight: bold; }
+/* Menú */
+.encabezado { background: var(--color-primario); }
+.encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+.marca { color: #fff; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+.menu { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.menu a, .menu button { color: #fff; text-decoration: none; padding: 6px 10px; background: none; border: 0; font-size: 1rem; cursor: pointer; font-family: inherit; }
+.menu a:hover, .menu button:hover { text-decoration: underline; }
+.menu a.activo { font-weight: bold; text-decoration: underline; }
+.usuario-info { color: #fff; font-size: .9rem; padding: 0 8px; }
 
 .contenedor { width: 100%; max-width: 1050px; margin: 0 auto; padding: 0 16px; }
-main.contenedor { flex: 1; padding-top: 24px; padding-bottom: 32px; }
+main.contenedor { padding-top: 20px; padding-bottom: 30px; }
 
-/* Pie de página */
-.pie { background: var(--color-secundario); color: var(--color-blanco); text-align: center; padding: 14px 0; font-size: .9rem; }
-
-/* Tarjetas */
-.tarjeta { background: var(--color-blanco); border: 1px solid var(--color-borde); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
-.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.dato { background: var(--color-blanco); border: 1px solid var(--color-borde); border-top: 4px solid var(--color-acento); border-radius: 6px; padding: 16px; }
-.dato .valor { font-size: 2rem; font-weight: bold; color: var(--color-primario); }
-.dato .titulo { color: var(--color-texto); font-size: .95rem; }
-
-/* Portada de bienvenida */
-.hero { background: var(--color-primario); color: var(--color-blanco); border-radius: 6px; padding: 40px 28px; margin-bottom: 24px; }
-.hero h1 { color: var(--color-blanco); font-size: 2rem; }
-.hero p { max-width: 640px; }
+/* Cajas */
+.tarjeta { border: 1px solid var(--color-borde); padding: 14px; margin-bottom: 16px; }
+.rejilla { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.dato { border: 1px solid var(--color-borde); border-top: 3px solid var(--color-acento); padding: 10px 14px; min-width: 200px; flex: 1; }
+.dato .valor { font-size: 1.8rem; font-weight: bold; color: var(--color-primario); }
+.hero { border-bottom: 3px solid var(--color-acento); margin-bottom: 16px; padding-bottom: 10px; }
 
 /* Botones */
-.boton { display: inline-block; background: var(--color-primario); color: var(--color-blanco); border: 0; border-radius: 4px; padding: 10px 18px; font-size: 1rem; text-decoration: none; cursor: pointer; font-family: inherit; }
+.boton { display: inline-block; background: var(--color-primario); color: #fff; border: 0; padding: 8px 14px; font-size: 1rem; text-decoration: none; cursor: pointer; font-family: inherit; }
 .boton:hover { background: var(--color-secundario); }
-.boton-acento { background: var(--color-acento); color: var(--color-texto); font-weight: bold; }
-.boton-acento:hover { background: var(--color-blanco); }
-.boton-chico { padding: 5px 10px; font-size: .85rem; }
+.boton-acento { background: #fff; color: var(--color-primario); border: 1px solid var(--color-primario); }
+.boton-acento:hover { background: #eee; }
+.boton-chico { padding: 3px 8px; font-size: .85rem; }
 
 /* Formularios */
-.campo { margin-bottom: 14px; }
-label { display: block; font-weight: bold; margin-bottom: 4px; color: var(--color-secundario); }
+.campo { margin-bottom: 12px; }
+label { display: block; font-weight: bold; margin-bottom: 3px; }
 input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], input[type=number], select, textarea {
-    width: 100%; padding: 9px; border: 1px solid var(--color-borde); border-radius: 4px; font-size: 1rem; font-family: inherit; color: var(--color-texto); background: var(--color-blanco);
+    width: 100%; padding: 6px; border: 1px solid var(--color-borde); font-size: 1rem; font-family: inherit; color: var(--color-texto); background: #fff;
 }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-acento); }
-.formulario { max-width: 560px; }
-.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.opciones label { display: inline-block; font-weight: normal; margin-right: 16px; color: var(--color-texto); }
-.error-campo { color: var(--color-error); font-size: .9rem; margin-top: 3px; }
+.formulario { max-width: 520px; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opciones label { display: inline-block; font-weight: normal; margin-right: 14px; }
+.error-campo { color: var(--color-error); font-size: .9rem; margin-top: 2px; }
 input.con-error, select.con-error, textarea.con-error { border-color: var(--color-error); }
-.alerta { padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; border: 1px solid; }
-.alerta-ok { background: var(--color-blanco); color: var(--color-exito); border-color: var(--color-exito); }
-.alerta-error { background: var(--color-blanco); color: var(--color-error); border-color: var(--color-error); }
+.alerta { padding: 10px 14px; margin-bottom: 14px; border: 1px solid; }
+.alerta-ok { color: var(--color-exito); border-color: var(--color-exito); }
+.alerta-error { color: var(--color-error); border-color: var(--color-error); }
 
 /* Tablas */
-table { width: 100%; border-collapse: collapse; background: var(--color-blanco); }
-th { background: var(--color-primario); color: var(--color-blanco); text-align: left; padding: 10px; }
-td { padding: 10px; border-bottom: 1px solid var(--color-borde); }
-tr:nth-child(even) td { background: var(--color-fondo); }
-.estado { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: .85rem; font-weight: bold; border: 1px solid; background: var(--color-blanco); }
-.estado-pendiente { color: var(--color-texto); border-color: var(--color-acento); }
-.estado-aprobada, .estado-publicada { color: var(--color-exito); border-color: var(--color-exito); }
-.estado-rechazada { color: var(--color-error); border-color: var(--color-error); }
-.estado-finalizada { color: var(--color-secundario); border-color: var(--color-secundario); }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--color-primario); color: #fff; text-align: left; padding: 7px; border: 1px solid var(--color-primario); }
+td { padding: 7px; border: 1px solid var(--color-borde); }
+.estado { font-weight: bold; }
+.estado-pendiente { color: #8a5a00; }
+.estado-aprobada, .estado-publicada { color: var(--color-exito); }
+.estado-rechazada { color: var(--color-error); }
+.estado-finalizada, .estado-cerrada { color: var(--color-secundario); }
 .tabla-responsive { overflow-x: auto; }
-.nota { font-size: .9rem; color: var(--color-texto); }
+.nota { font-size: .9rem; }
 .centro { text-align: center; }
-.cuenta-prueba td:first-child { font-weight: bold; }
 @media (max-width: 600px) { .dos-columnas { grid-template-columns: 1fr; } }

@@ -3,7 +3,8 @@
 
 @section('contenido')
     <h1>Panel del coordinador</h1>
-    <p>Evalúa postulaciones y registra la asistencia de tu convocatoria.</p>
+    <p>Evalúa las postulaciones y registra la asistencia de los voluntarios.</p>
+    @include('partials.alertas')
     @include('partials.resumen')
-    <p class="nota">Los números son datos de ejemplo para este hito.</p>
+    <a href="{{ route('coordinador.postulaciones', ['estado' => 'pendiente']) }}" class="boton">Evaluar pendientes</a>
 @endsection

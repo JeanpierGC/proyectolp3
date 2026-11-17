@@ -66,7 +66,22 @@ El voluntario ya trabaja con datos reales (SQLite): lista y busca convocatorias,
 
 - Modelos: `Convocatoria`, `Postulacion`, `User` (perfil). Controladores en `app/Http/Controllers/Voluntario/`.
 - Evidencias: `docs/hito2/` (informe, tabla de avance, casos de prueba, capturas y video).
-- Pruebas: `php artisan test` (17 pruebas).
+- Pruebas: `php artisan test`.
+
+## Hito 3: sistema con los cuatro roles en datos reales
+
+Los cuatro tipos de usuario trabajan con la base de datos. Flujo completo: la organización se registra con su RUC, el administrador la valida, la organización publica convocatorias, el voluntario postula, el coordinador aprueba y registra la asistencia con horas, y el voluntario obtiene su constancia.
+
+| Rol | Correo de prueba (clave `password`) | Qué puede hacer |
+|---|---|---|
+| Administrador | admin@voluntared.test | Validar organizaciones y administrar habilidades |
+| Organización | organizacion@voluntared.test | Publicar, editar y cerrar convocatorias |
+| Coordinador | coordinador@voluntared.test | Aprobar o rechazar postulaciones y registrar asistencia |
+| Voluntario | voluntario@voluntared.test | Buscar, postular, ver constancias y editar su perfil |
+
+- Base de datos: `database/script.sql` (estructura y datos de prueba) o `php artisan migrate:fresh --seed`.
+- Evidencias: `docs/hito3/` (informe, tabla de avance, pruebas, errores, plan y capturas).
+- Pruebas: `php artisan test` (30 pruebas).
 
 ## Integrantes
 | Nombre | Usuario de GitHub |

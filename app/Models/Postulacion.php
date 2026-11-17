@@ -10,7 +10,7 @@ class Postulacion extends Model
 {
     protected $table = 'postulaciones';
 
-    protected $fillable = ['convocatoria_id', 'user_id', 'motivo', 'disponibilidad', 'estado'];
+    protected $fillable = ['convocatoria_id', 'user_id', 'motivo', 'disponibilidad', 'estado', 'asistio', 'horas'];
 
     public const DISPONIBILIDADES = ['Mañanas', 'Tardes', 'Fines de semana'];
 
@@ -49,6 +49,24 @@ class Postulacion extends Model
             'disponibilidad' => $datos['disponibilidad'],
             'estado' => 'pendiente',
         ]);
+    }
+
+    /**
+     * El coordinador aprueba o rechaza una postulación pendiente.
+     *
+     * @param  string  $decision  'aprobada' o 'rechazada'
+     */
+    public function evaluar(string $decision): void
+    {
+        if ($this->estado !== 'pendiente') {
+            throw new DomainException('Esta postulación ya fue evaluada.');
+        }
+
+        if ($decision === 'aprobada' && $this->convocatoria->estado === 'finalizada') {
+            throw new DomainException('La actividad ya finalizó.');
+        }
+
+        $this->update(['estado' => $decision]);
     }
 
     /** Solo se puede retirar una postulación que aún está pendiente. */

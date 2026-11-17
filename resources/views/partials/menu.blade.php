@@ -25,10 +25,11 @@
             <a href="{{ route('voluntario.dashboard') }}" class="{{ request()->routeIs('voluntario.dashboard') ? 'activo' : '' }}">Panel</a>
             <a href="{{ route('voluntario.convocatorias') }}" class="{{ request()->routeIs('voluntario.convocatorias') ? 'activo' : '' }}">Convocatorias</a>
             <a href="{{ route('voluntario.postulaciones') }}" class="{{ request()->routeIs('voluntario.postulaciones') ? 'activo' : '' }}">Mis postulaciones</a>
+            <a href="{{ route('voluntario.constancias') }}" class="{{ request()->routeIs('voluntario.constancias*') ? 'activo' : '' }}">Constancias</a>
             <a href="{{ route('voluntario.perfil') }}" class="{{ request()->routeIs('voluntario.perfil') ? 'activo' : '' }}">Mi perfil</a>
         @endif
 
-        <span class="usuario-info">{{ auth()->user()->name }} <span class="insignia">{{ auth()->user()->rol }}</span></span>
+        <span class="usuario-info">{{ auth()->user()->name }} ({{ auth()->user()->rol }})</span>
         <form method="POST" action="{{ route('logout') }}" novalidate style="display:inline">
             @csrf
             <button type="submit">Cerrar sesión</button>

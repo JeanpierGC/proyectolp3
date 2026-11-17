@@ -30,25 +30,32 @@ Route::middleware('auth')->group(function () {
 // ---------- Administrador ----------
 Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/organizaciones', [Admin\PanelController::class, 'organizaciones'])->name('organizaciones');
-    Route::get('/habilidades', [Admin\PanelController::class, 'habilidades'])->name('habilidades');
-    Route::post('/habilidades', [Admin\PanelController::class, 'guardarHabilidad'])->name('habilidades.guardar');
+    Route::get('/organizaciones', [Admin\OrganizacionController::class, 'index'])->name('organizaciones');
+    Route::patch('/organizaciones/{organizacion}', [Admin\OrganizacionController::class, 'validar'])->name('organizaciones.validar');
+    Route::get('/habilidades', [Admin\HabilidadController::class, 'index'])->name('habilidades');
+    Route::post('/habilidades', [Admin\HabilidadController::class, 'store'])->name('habilidades.guardar');
+    Route::delete('/habilidades/{habilidad}', [Admin\HabilidadController::class, 'destroy'])->name('habilidades.eliminar');
 });
 
 // ---------- Organización ----------
 Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('organizacion.')->group(function () {
     Route::get('/', [Organizacion\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/convocatorias', [Organizacion\PanelController::class, 'convocatorias'])->name('convocatorias');
-    Route::get('/convocatorias/nueva', [Organizacion\PanelController::class, 'crear'])->name('convocatorias.crear');
-    Route::post('/convocatorias/nueva', [Organizacion\PanelController::class, 'guardar'])->name('convocatorias.guardar');
+    Route::get('/convocatorias', [Organizacion\ConvocatoriaController::class, 'index'])->name('convocatorias');
+    Route::get('/convocatorias/nueva', [Organizacion\ConvocatoriaController::class, 'create'])->name('convocatorias.crear');
+    Route::post('/convocatorias/nueva', [Organizacion\ConvocatoriaController::class, 'store'])->name('convocatorias.guardar');
+    Route::get('/convocatorias/{convocatoria}/editar', [Organizacion\ConvocatoriaController::class, 'edit'])->name('convocatorias.editar');
+    Route::put('/convocatorias/{convocatoria}', [Organizacion\ConvocatoriaController::class, 'update'])->name('convocatorias.actualizar');
+    Route::patch('/convocatorias/{convocatoria}/cerrar', [Organizacion\ConvocatoriaController::class, 'cerrar'])->name('convocatorias.cerrar');
 });
 
 // ---------- Coordinador ----------
 Route::middleware(['auth', 'rol:coordinador'])->prefix('coordinador')->name('coordinador.')->group(function () {
     Route::get('/', [Coordinador\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/postulaciones', [Coordinador\PanelController::class, 'postulaciones'])->name('postulaciones');
-    Route::get('/asistencia', [Coordinador\PanelController::class, 'asistencia'])->name('asistencia');
-    Route::post('/asistencia', [Coordinador\PanelController::class, 'guardarAsistencia'])->name('asistencia.guardar');
+    Route::get('/postulaciones', [Coordinador\PostulacionController::class, 'index'])->name('postulaciones');
+    Route::patch('/postulaciones/{postulacion}', [Coordinador\PostulacionController::class, 'evaluar'])->name('postulaciones.evaluar');
+    Route::get('/asistencia', [Coordinador\AsistenciaController::class, 'index'])->name('asistencia');
+    Route::get('/asistencia/{convocatoria}', [Coordinador\AsistenciaController::class, 'show'])->name('asistencia.ver');
+    Route::post('/asistencia/{convocatoria}', [Coordinador\AsistenciaController::class, 'store'])->name('asistencia.guardar');
 });
 
 // ---------- Voluntario ----------
@@ -59,6 +66,8 @@ Route::middleware(['auth', 'rol:voluntario'])->prefix('voluntario')->name('volun
     Route::get('/postulaciones', [Voluntario\PostulacionController::class, 'index'])->name('postulaciones');
     Route::post('/convocatorias/{convocatoria}/postular', [Voluntario\PostulacionController::class, 'store'])->name('postulaciones.guardar');
     Route::delete('/postulaciones/{postulacion}', [Voluntario\PostulacionController::class, 'destroy'])->name('postulaciones.retirar');
+    Route::get('/constancias', [Voluntario\ConstanciaController::class, 'index'])->name('constancias');
+    Route::get('/constancias/{postulacion}', [Voluntario\ConstanciaController::class, 'show'])->name('constancias.ver');
     Route::get('/perfil', [Voluntario\PerfilController::class, 'edit'])->name('perfil');
     Route::post('/perfil', [Voluntario\PerfilController::class, 'update'])->name('perfil.guardar');
 });

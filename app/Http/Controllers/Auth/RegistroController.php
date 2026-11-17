@@ -24,7 +24,14 @@ class RegistroController extends Controller
             // Solo se pueden registrar solos los voluntarios y las organizaciones.
             // El administrador y los coordinadores los crea el sistema.
             'rol' => ['required', 'in:voluntario,organizacion'],
-        ]);
+            // Las organizaciones deben indicar su RUC y quedan pendientes hasta que el administrador las valide
+            'ruc' => ['required_if:rol,organizacion', 'nullable', 'digits:11'],
+        ], ['ruc.required_if' => 'El RUC es obligatorio para las organizaciones.'], ['ruc' => 'RUC']);
+
+        $datos['estado_validacion'] = $datos['rol'] === 'organizacion' ? 'pendiente' : 'validada';
+        if ($datos['rol'] !== 'organizacion') {
+            $datos['ruc'] = null;
+        }
 
         $usuario = User::create($datos);
 
