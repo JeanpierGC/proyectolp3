@@ -49,9 +49,11 @@ Route::middleware(['auth', 'rol:organizacion'])->prefix('organizacion')->name('o
 // ---------- Coordinador ----------
 Route::middleware(['auth', 'rol:coordinador'])->prefix('coordinador')->name('coordinador.')->group(function () {
     Route::get('/', [Coordinador\PanelController::class, 'dashboard'])->name('dashboard');
-    Route::get('/postulaciones', [Coordinador\PanelController::class, 'postulaciones'])->name('postulaciones');
-    Route::get('/asistencia', [Coordinador\PanelController::class, 'asistencia'])->name('asistencia');
-    Route::post('/asistencia', [Coordinador\PanelController::class, 'guardarAsistencia'])->name('asistencia.guardar');
+    Route::get('/postulaciones', [Coordinador\PostulacionController::class, 'index'])->name('postulaciones');
+    Route::patch('/postulaciones/{postulacion}', [Coordinador\PostulacionController::class, 'evaluar'])->name('postulaciones.evaluar');
+    Route::get('/asistencia', [Coordinador\AsistenciaController::class, 'index'])->name('asistencia');
+    Route::get('/asistencia/{convocatoria}', [Coordinador\AsistenciaController::class, 'show'])->name('asistencia.ver');
+    Route::post('/asistencia/{convocatoria}', [Coordinador\AsistenciaController::class, 'store'])->name('asistencia.guardar');
 });
 
 // ---------- Voluntario ----------

@@ -103,6 +103,20 @@ class ConvocatoriaSeeder extends Seeder
             );
         }
 
+        // Actividad de hoy con voluntarios ya aprobados: sirve para registrar asistencia
+        $taller = Convocatoria::updateOrCreate(
+            ['titulo' => 'Taller de reciclaje (hoy)'],
+            [
+                'organizacion_id' => $huallaga->id, 'categoria' => 'Medio ambiente', 'lugar' => 'Plaza de Armas de Huánuco',
+                'fecha' => now()->toDateString(), 'cupos' => 15, 'estado' => 'abierta',
+                'descripcion' => 'Taller para enseñar a separar residuos a las familias del centro.',
+            ]
+        );
+        foreach (['rosa@voluntared.test', 'miguel@voluntared.test'] as $correo) {
+            $v = User::where('email', $correo)->first();
+            Postulacion::updateOrCreate(['convocatoria_id' => $taller->id, 'user_id' => $v->id], ['motivo' => 'Me interesa cuidar el ambiente.', 'disponibilidad' => 'Mañanas', 'estado' => 'aprobada']);
+        }
+
         // Catálogo de habilidades
         foreach ([['Primeros auxilios', 'Salud'], ['Enseñanza', 'Educación'], ['Reforestación', 'Medio ambiente'], ['Fotografía', 'Comunicación'], ['Cocina', 'Otros']] as [$nombre, $cat]) {
             Habilidad::updateOrCreate(['nombre' => $nombre], ['categoria' => $cat]);
