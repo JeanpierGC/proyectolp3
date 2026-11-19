@@ -8,7 +8,10 @@ use Illuminate\Http\Request;
 
 class OrganizacionController extends Controller
 {
-    // LISTADO: organizaciones registradas, las pendientes primero
+    /**
+     * Organizaciones registradas, las pendientes primero.
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         $organizaciones = User::where('rol', 'organizacion')
@@ -19,7 +22,13 @@ class OrganizacionController extends Controller
         return view('admin.organizaciones', compact('organizaciones'));
     }
 
-    // VALIDAR: aprueba o rechaza el registro de una organización
+    /**
+     * Aprueba o rechaza el registro de una organización.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  User  $organizacion  Organización seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function validar(Request $request, User $organizacion)
     {
         abort_unless($organizacion->rol === 'organizacion', 404);

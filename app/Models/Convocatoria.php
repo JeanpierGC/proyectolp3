@@ -68,6 +68,11 @@ class Convocatoria extends Model
         return $this->postulaciones()->where('estado', 'aprobada')->with('voluntario');
     }
 
+    /**
+     * Una convocatoria está abierta si su estado es 'abierta' y la fecha no pasó.
+     *
+     * @return bool
+     */
     public function estaAbierta(): bool
     {
         return $this->estado === 'abierta' && $this->fecha->gte(now()->startOfDay());

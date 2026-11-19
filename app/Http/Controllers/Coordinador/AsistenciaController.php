@@ -8,7 +8,10 @@ use Illuminate\Http\Request;
 
 class AsistenciaController extends Controller
 {
-    // LISTADO: actividades con voluntarios aprobados que todavía no finalizan
+    /**
+     * Actividades con voluntarios aprobados que todavía no finalizan.
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         $convocatorias = Convocatoria::where('estado', '!=', 'finalizada')
@@ -20,7 +23,12 @@ class AsistenciaController extends Controller
         return view('coordinador.asistencia.index', compact('convocatorias'));
     }
 
-    // FORMULARIO: lista de aprobados para marcar asistencia y horas
+    /**
+     * Lista de aprobados para marcar asistencia y horas.
+     *
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\View\View
+     */
     public function show(Convocatoria $convocatoria)
     {
         return view('coordinador.asistencia.show', [

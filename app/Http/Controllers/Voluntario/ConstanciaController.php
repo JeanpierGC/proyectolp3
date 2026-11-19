@@ -8,7 +8,12 @@ use Illuminate\Http\Request;
 
 class ConstanciaController extends Controller
 {
-    // LISTADO: actividades en las que el voluntario asistió
+    /**
+     * Actividades en las que el voluntario asistió.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $constancias = $request->user()->constancias()->latest()->get();
@@ -19,7 +24,13 @@ class ConstanciaController extends Controller
         ]);
     }
 
-    // CONSTANCIA: hoja lista para imprimir o guardar como PDF
+    /**
+     * Hoja lista para imprimir o guardar como PDF.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Postulacion  $postulacion  Postulación seleccionada
+     * @return \Illuminate\View\View
+     */
     public function show(Request $request, Postulacion $postulacion)
     {
         abort_unless($postulacion->user_id === $request->user()->id, 403, 'Esta constancia no es tuya.');

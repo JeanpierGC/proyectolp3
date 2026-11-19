@@ -9,7 +9,12 @@ use Illuminate\Http\Request;
 
 class ConvocatoriaController extends Controller
 {
-    // LISTADO: convocatorias abiertas, con búsqueda por texto y categoría
+    /**
+     * Convocatorias abiertas, con búsqueda por texto y categoría.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $convocatorias = Convocatoria::abiertas()
@@ -26,7 +31,13 @@ class ConvocatoriaController extends Controller
         ]);
     }
 
-    // DETALLE: datos de la convocatoria y formulario para postular
+    /**
+     * Datos de la convocatoria y formulario para postular.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\View\View
+     */
     public function show(Request $request, Convocatoria $convocatoria)
     {
         $convocatoria->load('organizacion');

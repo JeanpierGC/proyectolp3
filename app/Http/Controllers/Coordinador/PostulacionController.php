@@ -10,7 +10,12 @@ use Illuminate\Http\Request;
 
 class PostulacionController extends Controller
 {
-    // LISTADO: postulaciones de todas las convocatorias, con filtro por estado
+    /**
+     * Postulaciones de todas las convocatorias, con filtro por estado.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $estado = $request->query('estado');
@@ -24,7 +29,13 @@ class PostulacionController extends Controller
         return view('coordinador.postulaciones', compact('postulaciones', 'estado'));
     }
 
-    // EVALUAR: aprueba o rechaza una postulación pendiente
+    /**
+     * Aprueba o rechaza una postulación pendiente.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Postulacion  $postulacion  Postulación seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function evaluar(Request $request, Postulacion $postulacion)
     {
         $datos = $request->validate(['decision' => ['required', 'in:aprobada,rechazada']]);

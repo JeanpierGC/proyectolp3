@@ -29,6 +29,12 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Indica si el usuario tiene alguno de los roles dados.
+     *
+     * @param  string  ...$roles  Roles permitidos
+     * @return bool
+     */
     public function tieneRol(string ...$roles): bool
     {
         return in_array($this->rol, $roles, true);

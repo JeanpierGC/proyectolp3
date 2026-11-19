@@ -9,7 +9,10 @@ use Illuminate\Validation\Rule;
 
 class HabilidadController extends Controller
 {
-    // LISTADO + FORMULARIO: catálogo de habilidades
+    /**
+     * Catálogo de habilidades.
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         return view('admin.habilidades', [
@@ -18,6 +21,12 @@ class HabilidadController extends Controller
         ]);
     }
 
+    /**
+     * Valida y guarda una habilidad nueva en el catálogo.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $datos = $request->validate([
@@ -30,6 +39,12 @@ class HabilidadController extends Controller
         return back()->with('ok', 'La habilidad "'.$datos['nombre'].'" se agregó al catálogo.');
     }
 
+    /**
+     * Elimina una habilidad del catálogo.
+     *
+     * @param  Habilidad  $habilidad  Habilidad seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy(Habilidad $habilidad)
     {
         $habilidad->delete();
