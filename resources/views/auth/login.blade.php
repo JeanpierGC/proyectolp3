@@ -21,6 +21,7 @@
                 <label><input type="checkbox" name="recordar" value="1"> Recordarme</label>
             </div>
             <button type="submit" class="boton">Ingresar</button>
+            <p class="nota"><a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a></p>
             <p class="nota">¿No tienes cuenta? <a href="{{ route('registro') }}">Regístrate aquí</a></p>
         </form>
     </div>
