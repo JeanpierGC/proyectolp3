@@ -9,7 +9,12 @@ use Illuminate\Validation\Rule;
 
 class ConvocatoriaController extends Controller
 {
-    // LISTADO: convocatorias de la organización que inició sesión
+    /**
+     * Convocatorias de la organización que inició sesión.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $convocatorias = $request->user()->convocatorias()
@@ -20,6 +25,12 @@ class ConvocatoriaController extends Controller
         return view('organizacion.convocatorias.index', compact('convocatorias'));
     }
 
+    /**
+     * Muestra el formulario para publicar una convocatoria.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function create(Request $request)
     {
         return view('organizacion.convocatorias.form', [
@@ -29,7 +40,12 @@ class ConvocatoriaController extends Controller
         ]);
     }
 
-    // PUBLICAR: solo las organizaciones validadas pueden crear convocatorias
+    /**
+     * Solo las organizaciones validadas pueden crear convocatorias.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         if (! $request->user()->estaValidada()) {
@@ -42,6 +58,13 @@ class ConvocatoriaController extends Controller
         return redirect()->route('organizacion.convocatorias')->with('ok', 'La convocatoria "'.$datos['titulo'].'" fue publicada.');
     }
 
+    /**
+     * Muestra el formulario para editar una convocatoria propia.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\View\View
+     */
     public function edit(Request $request, Convocatoria $convocatoria)
     {
         $this->autorizar($request, $convocatoria);
@@ -53,6 +76,13 @@ class ConvocatoriaController extends Controller
         ]);
     }
 
+    /**
+     * Valida y guarda los cambios de una convocatoria propia.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, Convocatoria $convocatoria)
     {
         $this->autorizar($request, $convocatoria);
@@ -66,7 +96,13 @@ class ConvocatoriaController extends Controller
         return redirect()->route('organizacion.convocatorias')->with('ok', 'Los cambios se guardaron.');
     }
 
-    // CERRAR: deja de recibir postulaciones
+    /**
+     * Deja de recibir postulaciones.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function cerrar(Request $request, Convocatoria $convocatoria)
     {
         $this->autorizar($request, $convocatoria);

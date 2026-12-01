@@ -4,14 +4,19 @@ namespace App\Http\Controllers\Coordinador;
 
 use App\Http\Controllers\Controller;
 use App\Models\Convocatoria;
+use App\Models\Notificacion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AsistenciaController extends Controller
 {
-    // LISTADO: actividades con voluntarios aprobados que todavía no finalizan
-    public function index()
+    /**
+     * Actividades con voluntarios aprobados que todavía no finalizan.
+     * @return \Illuminate\View\View
+     */
+    public function index(Request $request)
     {
-        $convocatorias = Convocatoria::where('estado', '!=', 'finalizada')
+        $convocatorias = $request->user()->convocatoriasAsignadas()->where('estado', '!=', 'finalizada')
             ->whereHas('postulaciones', fn ($q) => $q->where('estado', 'aprobada'))
             ->withCount(['postulaciones as aprobadas_count' => fn ($q) => $q->where('estado', 'aprobada')])
             ->orderBy('fecha')
@@ -20,9 +25,16 @@ class AsistenciaController extends Controller
         return view('coordinador.asistencia.index', compact('convocatorias'));
     }
 
-    // FORMULARIO: lista de aprobados para marcar asistencia y horas
-    public function show(Convocatoria $convocatoria)
+    /**
+     * Lista de aprobados para marcar asistencia y horas.
+     *
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\View\View
+     */
+    public function show(Request $request, Convocatoria $convocatoria)
     {
+        $this->autorizar($request, $convocatoria);
+
         return view('coordinador.asistencia.show', [
             'convocatoria' => $convocatoria,
             'aprobados' => $convocatoria->aprobados()->get(),
@@ -36,6 +48,8 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request, Convocatoria $convocatoria)
     {
+        $this->autorizar($request, $convocatoria);
+
         if ($convocatoria->estado === 'finalizada') {
             return back()->withErrors(['asistencia' => 'Esta actividad ya fue finalizada.']);
         }
@@ -62,10 +76,23 @@ class AsistenciaController extends Controller
 
         foreach ($aprobados as $p) {
             $vino = isset($asistieron[$p->id]);
-            $p->update(['asistio' => $vino, 'horas' => $vino ? (int) $request->input("horas.{$p->id}") : null]);
+            $p->update([
+                'asistio' => $vino,
+                'horas' => $vino ? (int) $request->input("horas.{$p->id}") : null,
+                'codigo_constancia' => $vino ? strtoupper(Str::random(10)) : null,
+            ]);
+            if ($vino) {
+                Notificacion::avisar($p->voluntario, 'Ya puedes descargar tu constancia de "'.$convocatoria->titulo.'".');
+            }
         }
         $convocatoria->update(['estado' => 'finalizada']);
 
         return redirect()->route('coordinador.asistencia')->with('ok', 'Se registró la asistencia y la actividad "'.$convocatoria->titulo.'" quedó finalizada.');
+    }
+
+    /** Un coordinador solo atiende las convocatorias que su organización le asignó. */
+    private function autorizar(Request $request, Convocatoria $convocatoria): void
+    {
+        abort_unless($convocatoria->coordinador_id === $request->user()->id, 403);
     }
 }

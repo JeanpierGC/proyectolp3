@@ -8,11 +8,21 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
+    /**
+     * Muestra el formulario de inicio de sesión.
+     * @return \Illuminate\View\View
+     */
     public function create()
     {
         return view('auth.login');
     }
 
+    /**
+     * Valida las credenciales e inicia la sesión del usuario.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $credenciales = $request->validate([
@@ -31,6 +41,12 @@ class LoginController extends Controller
         return redirect()->intended(route('dashboard'));
     }
 
+    /**
+     * Cierra la sesión del usuario.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy(Request $request)
     {
         Auth::logout();

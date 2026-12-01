@@ -1,0 +1,25 @@
+@startuml
+!include seqcommon.iuml
+actor Coordinador as C
+participant "routes/web.php" as R
+participant "VerificarRol" as M
+participant "PostulacionController" as PC
+participant "Postulacion" as P
+participant "Notificacion" as N
+database "SQLite" as DB
+C -> R : PATCH /coordinador/postulaciones/{id}
+R -> M : rol:coordinador
+M --> R : continúa
+R -> PC : evaluar(request, postulacion)
+PC -> PC : valida decision y convocatoria asignada
+alt convocatoria de otro coordinador
+  PC --> C : 403
+else
+  PC -> P : evaluar(decision)
+  P -> P : verifica estado pendiente y cupos
+  P -> DB : UPDATE postulaciones
+  P -> N : avisar(voluntario, mensaje)
+  N -> DB : INSERT notificaciones
+  PC --> C : redirige con mensaje de éxito
+end
+@enduml

@@ -12,10 +12,10 @@ Proyecto individual: Portal de Gestión de Voluntariado (VoluntaRed). Los pesos 
 | Administrador: validar o rechazar organizaciones y panel real | 8% | 100% | 8.00% | 87a2e70 |
 | Administrador: catálogo de habilidades (agregar/eliminar) usado en el perfil | 5% | 100% | 5.00% | 87a2e70 |
 | Constancias del voluntario con horas acumuladas | 7% | 75% | 5.25% | 34f5e07 |
-| Notificaciones al voluntario | 5% | 0% | 0.00% | — |
-| Reportes del administrador | 6% | 0% | 0.00% | — |
-| Registro de coordinadores por la organización | 4% | 0% | 0.00% | — |
-| Recuperación de contraseña y perfil de la organización | 3% | 0% | 0.00% | — |
+| Notificaciones al voluntario | 5% | 0% | 0.00% | Ninguno |
+| Reportes del administrador | 6% | 0% | 0.00% | Ninguno |
+| Registro de coordinadores por la organización | 4% | 0% | 0.00% | Ninguno |
+| Recuperación de contraseña y perfil de la organización | 3% | 0% | 0.00% | Ninguno |
 | **Total** | 100% |  | **Avance: 80.25 %** |  |
 
 **Justificación de los cumplimientos parciales**

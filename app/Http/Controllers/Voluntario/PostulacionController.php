@@ -10,7 +10,12 @@ use Illuminate\Http\Request;
 
 class PostulacionController extends Controller
 {
-    // LISTADO: postulaciones del voluntario que inició sesión
+    /**
+     * Postulaciones del voluntario que inició sesión.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $postulaciones = $request->user()->postulaciones()
@@ -21,7 +26,13 @@ class PostulacionController extends Controller
         return view('voluntario.postulaciones.index', compact('postulaciones'));
     }
 
-    // REGISTRO: guarda la postulación (valida el formulario y las reglas del negocio)
+    /**
+     * Guarda la postulación (valida el formulario y las reglas del negocio).
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Convocatoria  $convocatoria  Convocatoria seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request, Convocatoria $convocatoria)
     {
         $datos = $request->validate([
@@ -44,7 +55,13 @@ class PostulacionController extends Controller
             ->with('ok', 'Tu postulación a "'.$convocatoria->titulo.'" fue enviada correctamente.');
     }
 
-    // RETIRO: el voluntario cancela una postulación pendiente
+    /**
+     * El voluntario cancela una postulación pendiente.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Postulacion  $postulacion  Postulación seleccionada
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy(Request $request, Postulacion $postulacion)
     {
         abort_unless($postulacion->user_id === $request->user()->id, 403, 'Esta postulación no es tuya.');

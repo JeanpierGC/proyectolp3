@@ -10,7 +10,7 @@ class Postulacion extends Model
 {
     protected $table = 'postulaciones';
 
-    protected $fillable = ['convocatoria_id', 'user_id', 'motivo', 'disponibilidad', 'estado', 'asistio', 'horas'];
+    protected $fillable = ['convocatoria_id', 'user_id', 'motivo', 'disponibilidad', 'estado', 'asistio', 'horas', 'codigo_constancia'];
 
     public const DISPONIBILIDADES = ['Mañanas', 'Tardes', 'Fines de semana'];
 
@@ -67,6 +67,8 @@ class Postulacion extends Model
         }
 
         $this->update(['estado' => $decision]);
+
+        Notificacion::avisar($this->voluntario, 'Tu postulación a "'.$this->convocatoria->titulo.'" fue '.$decision.'.');
     }
 
     /** Solo se puede retirar una postulación que aún está pendiente. */

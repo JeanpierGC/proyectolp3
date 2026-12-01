@@ -1,0 +1,6 @@
+!include common.iuml
+hide footbox
+autonumber
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8

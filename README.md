@@ -1,89 +1,59 @@
-# VoluntaRed — Portal de Gestión de Voluntariado (Hito 1)
+# VoluntaRed: Portal de Gestión de Voluntariado
 
-Proyecto grupal de **Lenguaje de Programación III** · Universidad de Huánuco.
+Proyecto individual de **Lenguaje de Programación III**, Universidad de Huánuco.
+Autor: Alejandro Jeanpier Godoy Condezo (GitHub: JeanpierGC). Docente: Mg. Omar Sulca Correa.
 
-Sistema web hecho con **Laravel 13** (PHP 8.3+) para que las organizaciones sin fines de lucro publiquen convocatorias de voluntariado, aprueben postulaciones, registren la asistencia y emitan constancias. Este **Hito 1** entrega la base funcional: autenticación, vistas con datos de ejemplo, navegación por tipo de usuario y paleta de colores.
+Sistema web hecho con **Laravel 13** (PHP 8.3 o superior) para que las organizaciones sin fines de lucro publiquen convocatorias de voluntariado, aprueben postulaciones, registren la asistencia y emitan constancias en PDF.
 
-## Qué incluye el Hito 1
-- Registro, inicio y cierre de sesión (`app/Http/Controllers/Auth/`).
-- 4 tipos de usuario + invitado: **voluntario, organización, coordinador y administrador**.
-- Rutas protegidas con middleware `auth`, `guest` y `rol:...` (si otro tipo de usuario escribe la URL recibe **403**).
-- Vistas Blade con formularios (`@csrf` y errores de validación) y tablas con **datos de ejemplo** definidos en los controladores (no hay consultas a la base de datos en esas vistas).
-- Layout común (`resources/views/layouts/app.blade.php`) con menú, encabezado y pie.
-- Paleta de colores con variables CSS (`public/css/app.css`), documentada en `docs/branding.md`.
-- Migraciones y seeder con un usuario por tipo.
+## Funcionalidades por tipo de usuario
+
+| Tipo | Qué puede hacer |
+|---|---|
+| Invitado | Ver la portada, registrarse, iniciar sesión, recuperar su contraseña y verificar una constancia con su código |
+| Voluntario | Buscar convocatorias, postular, retirar su postulación, editar su perfil, ver y descargar constancias en PDF, leer avisos |
+| Organización | Registrarse con RUC, publicar, editar y cerrar convocatorias, registrar coordinadores y asignarlos, ver reportes, editar su perfil |
+| Coordinador | Aprobar o rechazar postulaciones y registrar asistencia y horas, solo de las convocatorias que tiene asignadas |
+| Administrador | Validar organizaciones, administrar habilidades, ver el reporte general y exportarlo a CSV |
 
 ## Cómo ejecutarlo
-Requisitos: PHP 8.3 o superior, Composer.
+Requisitos: PHP 8.3 o superior y Composer.
 
 ```
 composer install
-copy .env.example .env        (en Linux/Mac: cp .env.example .env)
+copy .env.example .env        (en Linux o Mac: cp .env.example .env)
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate:fresh --seed
 php artisan serve
 ```
 Luego abrir http://127.0.0.1:8000
 
-La base de datos por defecto es SQLite (`database/database.sqlite`). Si el archivo no existe, Laravel pregunta si lo crea al ejecutar `php artisan migrate`; responder que sí. No hace falta instalar Node ni MySQL para este hito.
+La base de datos es SQLite (`database/database.sqlite`); si el archivo no existe, crearlo vacío antes de migrar. También se puede cargar `database/script.sql` (estructura y datos de prueba). Los correos de recuperación de contraseña se escriben en `storage/logs/laravel.log` (MAIL_MAILER=log).
 
-Pruebas automáticas: `php artisan test`
+Pruebas automáticas: `php artisan test` (46 pruebas).
 
 ## Usuarios de prueba
-Solo datos de prueba (no son contraseñas reales). La contraseña de todos es `password`.
+Solo datos de prueba. La contraseña de todos es `password`.
 
-| Tipo | Correo | Contraseña |
-|---|---|---|
-| Administrador | admin@voluntared.test | password |
-| Organización | organizacion@voluntared.test | password |
-| Coordinador | coordinador@voluntared.test | password |
-| Voluntario | voluntario@voluntared.test | password |
-
-También se puede crear una cuenta nueva de voluntario u organización desde `/registro`.
+| Tipo | Correo |
+|---|---|
+| Administrador | admin@voluntared.test |
+| Organización | organizacion@voluntared.test |
+| Coordinador | coordinador@voluntared.test |
+| Voluntario | voluntario@voluntared.test |
 
 ## Estructura (MVC)
-La ruta (`routes/web.php`) llama al controlador, el controlador prepara los datos y devuelve la vista; la vista solo los muestra.
+La ruta (`routes/web.php`) llama al controlador, el controlador valida y consulta con los modelos, y la vista Blade solo muestra los datos.
 
 ```
-app/Http/Controllers/   Auth/, Admin/, Organizacion/, Coordinador/, Voluntario/
-app/Http/Middleware/    VerificarRol.php
-resources/views/        layouts/, partials/, auth/, admin/, organizacion/, coordinador/, voluntario/, errors/
-public/css/app.css      paleta de colores (variables CSS)
-database/seeders/       usuarios de prueba
-docs/                   branding.md, matriz_navegacion.md, bitacora.md, bitacora.docx, guia_git.md, evidencias/
+app/Http/Controllers/   Auth, Admin, Organizacion, Coordinador, Voluntario
+app/Http/Middleware/    VerificarRol (alias rol)
+app/Models/             User, Convocatoria, Postulacion, Habilidad, Notificacion
+app/Support/            ConstanciaPdf (generador de PDF sin librerías)
+resources/views/        vistas Blade por rol
+database/               migrations, seeders, factories, script.sql
+tests/Feature/          pruebas de acceso por rol y de cada módulo
+docs/                   informes de cada hito, diagramas y evidencias
 ```
 
-## Documentación del hito
-- [Matriz de navegación](docs/matriz_navegacion.md)
-- [Branding / paleta de colores](docs/branding.md)
-- [Bitácora de desarrollo](docs/bitacora.md)
-- [Guía de Git y entrega](docs/guia_git.md)
-- Capturas de pantalla: `docs/evidencias/`
-
-## Hito 2: módulo del voluntario con base de datos
-
-El voluntario ya trabaja con datos reales (SQLite): lista y busca convocatorias, ve el detalle, postula, revisa y retira sus postulaciones y guarda su perfil. Los datos de prueba se cargan con `php artisan migrate --seed` (usuario `voluntario@voluntared.test`, clave `password`). Las otras secciones (organización, coordinador y administrador) siguen con datos de ejemplo hasta el siguiente hito.
-
-- Modelos: `Convocatoria`, `Postulacion`, `User` (perfil). Controladores en `app/Http/Controllers/Voluntario/`.
-- Evidencias: `docs/hito2/` (informe, tabla de avance, casos de prueba, capturas y video).
-- Pruebas: `php artisan test`.
-
-## Hito 3: sistema con los cuatro roles en datos reales
-
-Los cuatro tipos de usuario trabajan con la base de datos. Flujo completo: la organización se registra con su RUC, el administrador la valida, la organización publica convocatorias, el voluntario postula, el coordinador aprueba y registra la asistencia con horas, y el voluntario obtiene su constancia.
-
-| Rol | Correo de prueba (clave `password`) | Qué puede hacer |
-|---|---|---|
-| Administrador | admin@voluntared.test | Validar organizaciones y administrar habilidades |
-| Organización | organizacion@voluntared.test | Publicar, editar y cerrar convocatorias |
-| Coordinador | coordinador@voluntared.test | Aprobar o rechazar postulaciones y registrar asistencia |
-| Voluntario | voluntario@voluntared.test | Buscar, postular, ver constancias y editar su perfil |
-
-- Base de datos: `database/script.sql` (estructura y datos de prueba) o `php artisan migrate:fresh --seed`.
-- Evidencias: `docs/hito3/` (informe, tabla de avance, pruebas, errores, plan y capturas).
-- Pruebas: `php artisan test` (30 pruebas).
-
-## Integrantes
-| Nombre | Usuario de GitHub |
-|---|---|
-| Jeanpier (código 2021210327) | JeanpierGC |
+## Documentación
+Los informes de cada hito, los diagramas UML y las capturas están en la carpeta `docs/`.

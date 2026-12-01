@@ -10,7 +10,12 @@ use Illuminate\Validation\Rule;
 
 class PerfilController extends Controller
 {
-    // FORMULARIO: muestra los datos guardados del voluntario
+    /**
+     * Muestra los datos guardados del voluntario.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function edit(Request $request)
     {
         return view('voluntario.perfil', [
@@ -20,7 +25,12 @@ class PerfilController extends Controller
         ]);
     }
 
-    // GUARDAR: valida y actualiza el perfil en la base de datos
+    /**
+     * Valida y actualiza el perfil en la base de datos.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request)
     {
         $usuario = $request->user();

@@ -14,7 +14,7 @@ class Convocatoria extends Model
 
     protected $table = 'convocatorias';
 
-    protected $fillable = ['organizacion_id', 'titulo', 'descripcion', 'categoria', 'lugar', 'fecha', 'cupos', 'estado'];
+    protected $fillable = ['organizacion_id', 'titulo', 'descripcion', 'categoria', 'lugar', 'fecha', 'cupos', 'estado', 'coordinador_id'];
 
     public const CATEGORIAS = ['Medio ambiente', 'Educación', 'Salud', 'Ayuda social'];
 
@@ -26,6 +26,11 @@ class Convocatoria extends Model
     public function organizacion(): BelongsTo
     {
         return $this->belongsTo(User::class, 'organizacion_id');
+    }
+
+    public function coordinador(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'coordinador_id');
     }
 
     public function postulaciones(): HasMany
@@ -68,8 +73,35 @@ class Convocatoria extends Model
         return $this->postulaciones()->where('estado', 'aprobada')->with('voluntario');
     }
 
+    /**
+     * Una convocatoria está abierta si su estado es 'abierta' y la fecha no pasó.
+     *
+     * @return bool
+     */
     public function estaAbierta(): bool
     {
         return $this->estado === 'abierta' && $this->fecha->gte(now()->startOfDay());
+    }
+
+    /**
+     * Datos del reporte de voluntarios por actividad, asistencia y horas.
+     *
+     * @param  int|null  $organizacionId  Si se indica, solo las convocatorias de esa organización
+     * @param  string|null  $estado  Filtra por estado de la convocatoria
+     * @return \Illuminate\Support\Collection  Una fila por convocatoria
+     */
+    public static function reporte(?int $organizacionId = null, ?string $estado = null)
+    {
+        return self::with('organizacion')
+            ->withCount([
+                'postulaciones as postulantes',
+                'postulaciones as aprobados' => fn ($q) => $q->where('estado', 'aprobada'),
+                'postulaciones as asistentes' => fn ($q) => $q->where('asistio', true),
+            ])
+            ->withSum('postulaciones as horas', 'horas')
+            ->when($organizacionId, fn ($q) => $q->where('organizacion_id', $organizacionId))
+            ->when($estado, fn ($q) => $q->where('estado', $estado))
+            ->orderBy('fecha')
+            ->get();
     }
 }

@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class PanelController extends Controller
 {
+    /**
+     * Panel del voluntario: cifras calculadas desde la base de datos.
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\View\View
+     */
     public function dashboard(Request $request)
     {
         $usuario = $request->user();

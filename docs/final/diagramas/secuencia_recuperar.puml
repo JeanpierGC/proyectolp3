@@ -1,0 +1,21 @@
+@startuml
+!include seqcommon.iuml
+actor Usuario as U
+participant "RecuperacionController" as RC
+participant "Password (broker)" as PB
+participant "Correo (log)" as MAIL
+database "SQLite" as DB
+U -> RC : POST /olvide (email)
+RC -> PB : sendResetLink(email)
+PB -> DB : guarda token cifrado
+PB -> MAIL : enlace /restablecer/{token}
+RC --> U : mensaje genérico (exista o no el correo)
+U -> RC : POST /restablecer (token, email, nueva clave)
+RC -> PB : reset(credenciales)
+alt token válido
+  PB -> DB : actualiza password cifrado
+  RC --> U : redirige a /login
+else token inválido
+  RC --> U : error en email
+end
+@enduml

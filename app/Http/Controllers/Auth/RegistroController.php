@@ -10,11 +10,21 @@ use Illuminate\Validation\Rules\Password;
 
 class RegistroController extends Controller
 {
+    /**
+     * Muestra el formulario de registro.
+     * @return \Illuminate\View\View
+     */
     public function create()
     {
         return view('auth.registro');
     }
 
+    /**
+     * Valida el registro y crea la cuenta (la organización queda pendiente de validación).
+     *
+     * @param  Request  $request  Datos de la petición
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $datos = $request->validate([

@@ -16,7 +16,6 @@ class DatabaseSeeder extends Seeder
         $usuarios = [
             ['name' => 'Admin VoluntaRed',   'email' => 'admin@voluntared.test',        'rol' => 'admin'],
             ['name' => 'ONG Huallaga Limpio', 'email' => 'organizacion@voluntared.test', 'rol' => 'organizacion'],
-            ['name' => 'Carlos Coordinador', 'email' => 'coordinador@voluntared.test',  'rol' => 'coordinador'],
             ['name' => 'Lucia Voluntaria',   'email' => 'voluntario@voluntared.test',   'rol' => 'voluntario'],
         ];
 
