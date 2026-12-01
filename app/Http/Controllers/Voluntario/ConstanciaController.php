@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Voluntario;
 
 use App\Http\Controllers\Controller;
 use App\Models\Postulacion;
+use App\Support\ConstanciaPdf;
 use Illuminate\Http\Request;
 
 class ConstanciaController extends Controller
@@ -39,5 +40,22 @@ class ConstanciaController extends Controller
         $postulacion->load('convocatoria.organizacion', 'voluntario');
 
         return view('voluntario.constancias.show', compact('postulacion'));
+    }
+
+    /**
+     * Descarga la constancia en PDF (solo la dueña de la postulación y con asistencia).
+     *
+     * @param  Request  $request  Datos de la petición
+     * @param  Postulacion  $postulacion  Postulación seleccionada
+     * @return \Illuminate\Http\Response
+     */
+    public function pdf(Request $request, Postulacion $postulacion)
+    {
+        abort_unless($postulacion->user_id === $request->user()->id && $postulacion->asistio, 403);
+
+        return response(ConstanciaPdf::generar($postulacion), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="constancia-'.$postulacion->codigo_constancia.'.pdf"',
+        ]);
     }
 }

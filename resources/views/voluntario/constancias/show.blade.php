@@ -12,7 +12,7 @@
         <p>organizada por <strong>{{ $postulacion->convocatoria->organizacion->name }}</strong>,
            realizada el {{ $postulacion->convocatoria->fecha->format('d/m/Y') }} en {{ $postulacion->convocatoria->lugar }},
            con un total de <strong>{{ $postulacion->horas }} hora(s)</strong> de servicio.</p>
-        <p class="nota">Constancia N.° {{ str_pad($postulacion->id, 5, '0', STR_PAD_LEFT) }} · VoluntaRed</p>
+        <p class="nota">Constancia N.° {{ str_pad($postulacion->id, 5, '0', STR_PAD_LEFT) }} · Código de verificación: <strong>{{ $postulacion->codigo_constancia }}</strong></p>
     </div>
-    <p class="centro"><button type="button" class="boton" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+    <p class="centro"><a href="{{ route('voluntario.constancias.pdf', $postulacion) }}" class="boton">Descargar PDF</a> <button type="button" class="boton boton-acento" onclick="window.print()">Imprimir</button></p>
 @endsection
