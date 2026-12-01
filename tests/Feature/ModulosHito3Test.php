@@ -93,7 +93,7 @@ class ModulosHito3Test extends TestCase
     public function test_coordinador_aprueba_y_rechaza_postulaciones_pendientes(): void
     {
         $coord = $this->usuario('coordinador');
-        $c = Convocatoria::factory()->create();
+        $c = Convocatoria::factory()->create(['coordinador_id' => $coord->id]);
         $p1 = $this->postulacion($c);
         $p2 = $this->postulacion($c);
 
@@ -110,18 +110,19 @@ class ModulosHito3Test extends TestCase
 
     public function test_el_listado_del_coordinador_se_filtra_por_estado(): void
     {
-        $c = Convocatoria::factory()->create();
+        $coord = $this->usuario('coordinador');
+        $c = Convocatoria::factory()->create(['coordinador_id' => $coord->id]);
         $this->postulacion($c, $this->usuario('voluntario', ['name' => 'Pendiente Pérez']), 'pendiente');
         $this->postulacion($c, $this->usuario('voluntario', ['name' => 'Aprobado Alva']), 'aprobada');
 
-        $this->actingAs($this->usuario('coordinador'))->get('/coordinador/postulaciones?estado=pendiente')
+        $this->actingAs($coord)->get('/coordinador/postulaciones?estado=pendiente')
             ->assertSee('Pendiente Pérez')->assertDontSee('Aprobado Alva');
     }
 
     public function test_asistencia_guarda_horas_y_finaliza_la_actividad(): void
     {
         $coord = $this->usuario('coordinador');
-        $c = Convocatoria::factory()->create(['fecha' => now()->toDateString()]);
+        $c = Convocatoria::factory()->create(['fecha' => now()->toDateString(), 'coordinador_id' => $coord->id]);
         $vino = $this->postulacion($c, null, 'aprobada');
         $falto = $this->postulacion($c, null, 'aprobada');
 
@@ -138,13 +139,13 @@ class ModulosHito3Test extends TestCase
     public function test_asistencia_exige_horas_y_no_se_registra_antes_de_la_fecha(): void
     {
         $coord = $this->usuario('coordinador');
-        $hoy = Convocatoria::factory()->create(['fecha' => now()->toDateString()]);
+        $hoy = Convocatoria::factory()->create(['fecha' => now()->toDateString(), 'coordinador_id' => $coord->id]);
         $p = $this->postulacion($hoy, null, 'aprobada');
 
         $this->actingAs($coord)->post("/coordinador/asistencia/{$hoy->id}", ['asistio' => [$p->id => 1]])
             ->assertSessionHasErrors("horas.{$p->id}");
 
-        $futura = Convocatoria::factory()->create(['fecha' => now()->addDays(4)->toDateString()]);
+        $futura = Convocatoria::factory()->create(['fecha' => now()->addDays(4)->toDateString(), 'coordinador_id' => $coord->id]);
         $this->postulacion($futura, null, 'aprobada');
         $this->actingAs($coord)->post("/coordinador/asistencia/{$futura->id}", [])->assertSessionHasErrors('asistencia');
         $this->assertSame('abierta', $futura->fresh()->estado);
