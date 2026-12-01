@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notificacion;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -35,6 +36,7 @@ class OrganizacionController extends Controller
 
         $datos = $request->validate(['decision' => ['required', 'in:validada,rechazada']]);
         $organizacion->update(['estado_validacion' => $datos['decision']]);
+        Notificacion::avisar($organizacion, 'El administrador revisó tu registro: tu organización quedó '.$datos['decision'].'.');
 
         return back()->with('ok', 'La organización "'.$organizacion->name.'" quedó '.($datos['decision'] === 'validada' ? 'validada' : 'rechazada').'.');
     }
