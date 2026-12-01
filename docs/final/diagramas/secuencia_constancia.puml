@@ -1,0 +1,18 @@
+@startuml
+!include seqcommon.iuml
+actor Voluntario as V
+participant "ConstanciaController" as CC
+participant "Postulacion" as P
+participant "ConstanciaPdf" as PDF
+database "SQLite" as DB
+V -> CC : GET /voluntario/constancias/{id}/pdf
+CC -> DB : busca la postulación
+alt no es el dueño o no asistió
+  CC --> V : 403
+else
+  CC -> PDF : generar(postulacion)
+  PDF -> P : datos del voluntario, actividad y código
+  PDF --> CC : bytes del PDF
+  CC --> V : application/pdf (descarga)
+end
+@enduml

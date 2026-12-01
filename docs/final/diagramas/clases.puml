@@ -1,0 +1,83 @@
+@startuml
+!include common.iuml
+skinparam classAttributeIconSize 0
+hide empty members
+class User {
+  id
+  name
+  email
+  password
+  rol
+  dni
+  telefono
+  distrito
+  ruc
+  estado_validacion
+  organizacion_id
+  descripcion
+  tieneRol(roles): bool
+  estaValidada(): bool
+  avisosSinLeer(): int
+  resumenVoluntario(): array
+  resumenOrganizacion(): array
+  resumenCoordinador(): array
+  resumenAdmin(): array
+  constancias()
+}
+class Convocatoria {
+  id
+  organizacion_id
+  coordinador_id
+  titulo
+  categoria
+  lugar
+  fecha
+  cupos
+  estado
+  cuposDisponibles(): int
+  estaAbierta(): bool
+  scopeAbiertas()
+  scopeBuscar(texto, categoria)
+  reporte(organizacionId, estado)$
+}
+class Postulacion {
+  id
+  convocatoria_id
+  user_id
+  motivo
+  disponibilidad
+  estado
+  asistio
+  horas
+  codigo_constancia
+  registrar(voluntario, convocatoria, datos)$
+  evaluar(decision)
+  retirar()
+}
+class Habilidad {
+  id
+  nombre
+  categoria
+}
+class Notificacion {
+  id
+  user_id
+  mensaje
+  leida
+  avisar(usuario, mensaje)$
+}
+class ConstanciaPdf {
+  generar(postulacion): string$
+}
+class VerificarRol <<middleware>> {
+  handle(request, next, roles)
+}
+User "1" -- "0..*" Convocatoria : publica
+User "1" -- "0..*" Convocatoria : coordina
+User "1" -- "0..*" Postulacion : voluntario
+Convocatoria "1" -- "0..*" Postulacion
+User "1" -- "0..*" Notificacion
+User "1" -- "0..*" User : coordinadores
+Postulacion ..> Notificacion : avisa
+Postulacion ..> ConstanciaPdf : se imprime con
+@enduml

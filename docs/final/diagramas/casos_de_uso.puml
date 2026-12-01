@@ -1,0 +1,55 @@
+@startuml
+!include common.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor Invitado as INV
+actor Voluntario as VOL
+actor "Organización" as ORG
+actor Coordinador as COO
+actor Administrador as ADM
+rectangle "VoluntaRed" {
+  usecase "Registrarse" as U1
+  usecase "Iniciar sesión" as U2
+  usecase "Recuperar contraseña" as U3
+  usecase "Verificar constancia" as U4
+  usecase "Buscar convocatorias" as U5
+  usecase "Postular" as U6
+  usecase "Retirar postulación" as U7
+  usecase "Descargar constancia PDF" as U8
+  usecase "Editar perfil" as U9
+  usecase "Publicar convocatoria" as U10
+  usecase "Registrar coordinador" as U11
+  usecase "Asignar coordinador" as U12
+  usecase "Ver reporte propio" as U13
+  usecase "Evaluar postulaciones" as U14
+  usecase "Registrar asistencia y horas" as U15
+  usecase "Validar organización" as U16
+  usecase "Administrar habilidades" as U17
+  usecase "Ver y exportar reporte general" as U18
+  usecase "Leer avisos" as U19
+}
+INV --> U1
+INV --> U3
+INV --> U4
+VOL --> U2
+VOL --> U5
+VOL --> U6
+VOL --> U7
+VOL --> U8
+VOL --> U9
+VOL --> U19
+ORG --> U10
+ORG --> U11
+ORG --> U12
+ORG --> U13
+ORG --> U9
+ORG --> U19
+COO --> U14
+COO --> U15
+COO --> U19
+ADM --> U16
+ADM --> U17
+ADM --> U18
+U8 ..> U15 : <<include>>
+U12 ..> U11 : <<include>>
+@enduml

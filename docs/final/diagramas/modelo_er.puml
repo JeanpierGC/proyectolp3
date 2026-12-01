@@ -1,0 +1,66 @@
+@startuml
+!include common.iuml
+hide circle
+skinparam linetype ortho
+entity users {
+  * id : integer <<PK>>
+  --
+  name
+  email <<unique>>
+  password
+  rol
+  dni
+  telefono
+  distrito
+  habilidades
+  disponibilidad
+  ruc
+  estado_validacion
+  organizacion_id <<FK>>
+  descripcion
+}
+entity convocatorias {
+  * id : integer <<PK>>
+  --
+  organizacion_id <<FK>>
+  coordinador_id <<FK>>
+  titulo
+  descripcion
+  categoria
+  lugar
+  fecha
+  cupos
+  estado
+}
+entity postulaciones {
+  * id : integer <<PK>>
+  --
+  convocatoria_id <<FK>>
+  user_id <<FK>>
+  motivo
+  disponibilidad
+  estado
+  asistio
+  horas
+  codigo_constancia <<unique>>
+}
+entity habilidades {
+  * id : integer <<PK>>
+  --
+  nombre <<unique>>
+  categoria
+}
+entity notificaciones {
+  * id : integer <<PK>>
+  --
+  user_id <<FK>>
+  mensaje
+  leida
+}
+users ||--o{ convocatorias : organizacion_id
+users |o--o{ convocatorias : coordinador_id
+users ||--o{ postulaciones : user_id
+convocatorias ||--o{ postulaciones : convocatoria_id
+users ||--o{ notificaciones : user_id
+users |o--o{ users : organizacion_id
+@enduml
