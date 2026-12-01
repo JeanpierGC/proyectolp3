@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Coordinador;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
+use Illuminate\Http\Request;
 
 class PanelController extends Controller
 {
     /** Panel del coordinador: cifras calculadas desde la base de datos. */
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        return view('coordinador.dashboard', ['resumen' => User::resumenCoordinador()]);
+        return view('coordinador.dashboard', ['resumen' => $request->user()->resumenCoordinador()]);
     }
 }

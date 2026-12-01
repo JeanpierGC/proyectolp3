@@ -21,6 +21,7 @@ class PostulacionController extends Controller
         $estado = $request->query('estado');
 
         $postulaciones = Postulacion::with(['voluntario', 'convocatoria'])
+            ->whereIn('convocatoria_id', $request->user()->convocatoriasAsignadas()->select('id'))
             ->when($estado, fn ($q) => $q->where('estado', $estado))
             ->orderByRaw("case estado when 'pendiente' then 0 else 1 end")
             ->latest()
@@ -38,6 +39,8 @@ class PostulacionController extends Controller
      */
     public function evaluar(Request $request, Postulacion $postulacion)
     {
+        abort_unless($postulacion->convocatoria->coordinador_id === $request->user()->id, 403);
+
         $datos = $request->validate(['decision' => ['required', 'in:aprobada,rechazada']]);
 
         try {
