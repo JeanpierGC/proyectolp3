@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Convocatoria;
 use App\Models\Habilidad;
+use App\Models\Notificacion;
 use App\Models\Postulacion;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -99,7 +100,7 @@ class ConvocatoriaSeeder extends Seeder
         if ($lucia) {
             Postulacion::updateOrCreate(
                 ['convocatoria_id' => $abrigo->id, 'user_id' => $lucia->id],
-                ['motivo' => 'Quiero ayudar a las familias con frío.', 'disponibilidad' => 'Fines de semana', 'estado' => 'aprobada', 'asistio' => true, 'horas' => 6]
+                ['motivo' => 'Quiero ayudar a las familias con frío.', 'disponibilidad' => 'Fines de semana', 'estado' => 'aprobada', 'asistio' => true, 'horas' => 6, 'codigo_constancia' => 'ABRIGO2026']
             );
         }
 
@@ -115,6 +116,26 @@ class ConvocatoriaSeeder extends Seeder
         foreach (['rosa@voluntared.test', 'miguel@voluntared.test'] as $correo) {
             $v = User::where('email', $correo)->first();
             Postulacion::updateOrCreate(['convocatoria_id' => $taller->id, 'user_id' => $v->id], ['motivo' => 'Me interesa cuidar el ambiente.', 'disponibilidad' => 'Mañanas', 'estado' => 'aprobada']);
+        }
+
+        // Cada organización tiene su coordinador y lo asigna a sus convocatorias
+        $coordinadores = [
+            [$huallaga, 'coordinador@voluntared.test'],
+            [$amarilis, 'coordinadora.amarilis@voluntared.test'],
+            [$olla, 'coordinadora.olla@voluntared.test'],
+        ];
+        foreach ($coordinadores as [$org, $correo]) {
+            $coordinador = User::updateOrCreate(
+                ['email' => $correo],
+                ['name' => $correo === 'coordinador@voluntared.test' ? 'Carlos Coordinador' : 'Coordinadora de '.$org->name, 'rol' => 'coordinador', 'password' => 'password', 'organizacion_id' => $org->id]
+            );
+            Convocatoria::where('organizacion_id', $org->id)->update(['coordinador_id' => $coordinador->id]);
+        }
+
+        // Avisos de ejemplo
+        if ($lucia) {
+            Notificacion::firstOrCreate(['user_id' => $lucia->id, 'mensaje' => 'Tu postulación a "Limpieza del río Huallaga" fue aprobada.']);
+            Notificacion::firstOrCreate(['user_id' => $lucia->id, 'mensaje' => 'Ya puedes descargar tu constancia de "Campaña de abrigo (finalizada)".']);
         }
 
         // Catálogo de habilidades
