@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'rol', 'dni', 'telefono', 'distrito', 'habilidades', 'disponibilidad', 'ruc', 'estado_validacion'])]
+#[Fillable(['name', 'email', 'password', 'rol', 'dni', 'telefono', 'distrito', 'habilidades', 'disponibilidad', 'ruc', 'estado_validacion', 'organizacion_id', 'descripcion'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -83,15 +84,48 @@ class User extends Authenticatable
         ];
     }
 
+    /** Coordinadores que registró esta organización. */
+    public function coordinadores(): HasMany
+    {
+        return $this->hasMany(self::class, 'organizacion_id')->where('rol', 'coordinador');
+    }
+
+    /** Organización a la que pertenece un coordinador. */
+    public function organizacion(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'organizacion_id');
+    }
+
     // ---------- Coordinador y administrador ----------
 
-    public static function resumenCoordinador(): array
+    /** Convocatorias que la organización asignó a este coordinador. */
+    public function convocatoriasAsignadas(): HasMany
     {
+        return $this->hasMany(Convocatoria::class, 'coordinador_id');
+    }
+
+    /** Avisos de la bandeja del usuario. */
+    public function notificaciones(): HasMany
+    {
+        return $this->hasMany(Notificacion::class)->latest();
+    }
+
+    /** Cantidad de avisos sin leer (se muestra en el menú). */
+    public function avisosSinLeer(): int
+    {
+        return $this->notificaciones()->where('leida', false)->count();
+    }
+
+    /** Números del panel del coordinador: solo cuentan sus convocatorias asignadas. */
+    public function resumenCoordinador(): array
+    {
+        $ids = $this->convocatoriasAsignadas()->pluck('id');
+
         return [
-            ['titulo' => 'Postulaciones pendientes', 'valor' => Postulacion::where('estado', 'pendiente')->count()],
-            ['titulo' => 'Voluntarios aprobados', 'valor' => Postulacion::where('estado', 'aprobada')->count()],
-            ['titulo' => 'Actividades por finalizar', 'valor' => Convocatoria::where('estado', '!=', 'finalizada')->whereHas('postulaciones', fn ($q) => $q->where('estado', 'aprobada'))->count()],
-            ['titulo' => 'Horas registradas', 'valor' => (int) Postulacion::sum('horas')],
+            ['titulo' => 'Postulaciones pendientes', 'valor' => Postulacion::whereIn('convocatoria_id', $ids)->where('estado', 'pendiente')->count()],
+            ['titulo' => 'Voluntarios aprobados', 'valor' => Postulacion::whereIn('convocatoria_id', $ids)->where('estado', 'aprobada')->count()],
+            ['titulo' => 'Actividades por finalizar', 'valor' => $this->convocatoriasAsignadas()->where('estado', '!=', 'finalizada')->whereHas('postulaciones', fn ($q) => $q->where('estado', 'aprobada'))->count()],
+            ['titulo' => 'Horas registradas', 'valor' => (int) Postulacion::whereIn('convocatoria_id', $ids)->sum('horas')],
         ];
     }
 
